@@ -17,6 +17,7 @@ const detail = serviceDetails[service.slug];
     <h2>{detailCopy.deliverables}</h2>
     <ul class="ticks">{detail.deliverables.map(item => <li>{item}</li>)}</ul>
   </section>
+  {detail.product && <section class="detail-section"><h2>{detail.product.name}</h2><p>{detail.product.body}</p></section>}
   <section class="detail-section">
     <h2>{detail.question}</h2>
     <p>{detail.answer}</p>

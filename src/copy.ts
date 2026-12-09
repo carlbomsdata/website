@@ -445,6 +445,7 @@ export interface ServiceDetail {
   answer: string;
   cases: string[];
   related: string[];
+  product?: { name: string; body: string };
 }
 
 export interface CaseDetail {
@@ -600,6 +601,10 @@ export const serviceDetails: Record<string, ServiceDetail> = {
   },
   "industriell-etikettutskrift": {
     "title": "Automatiserad etikettutskrift i produktion och lager",
+    "product": {
+      "name": "Rowmantic Print",
+      "body": "Rowmantic Print är mitt egenutvecklade system för etikettutskrift i produktion. Det omfattar en etikettdesigner, en utskriftstjänst och ett administrationsverktyg."
+    },
     "description": "Integrera etikettutskrift med affärssystem, produktionssystem och databaser. Utveckling och anpassning för industrin.",
     "lead": "Jag hjälper tillverkningsföretag att automatisera etikettutskrift så att rätt information hämtas och rätt etikett skrivs ut för varje produkt. Lösningen anpassas till befintliga dataflöden, etikettmallar och skrivare.",
     "deliverables": [
@@ -675,8 +680,8 @@ export const detailCopy = {
   home: 'Startsida',
   services: 'Tjänster',
   cases: 'Referenser',
-  serviceLink: 'Läs om tjänsten',
-  caseLink: 'Läs kundcaset',
+  serviceLink: 'Läs mer om',
+  caseLink: 'Läs kundcaset:',
   deliverables: 'Det här kan jag hjälpa er med',
   relatedCases: 'Exempel på genomförda projekt',
   relatedServices: 'Relaterade tjänster',
