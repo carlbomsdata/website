@@ -1,0 +1,44 @@
+---
+import Base from '~/layouts/Base.astro';
+import Nav from '~/components/Nav.astro';
+import Footer from '~/components/Footer.astro';
+import { copy, detailCopy } from '~/copy';
+import { url } from '~/site';
+import '~/styles/details.css';
+
+interface Props {
+  title: string;
+  description: string;
+  section: 'services' | 'cases';
+  structuredData: Record<string, unknown>;
+}
+const { title, description, section, structuredData } = Astro.props;
+const home = url('/');
+const t = {
+  ...copy.sv,
+  meta: { title: title + ' | Carlboms Data AB', description },
+  nav: { ...copy.sv.nav, ctaHref: home + '#kontakt' },
+  footer: { ...copy.sv.footer, columns: copy.sv.footer.columns.map(column => ({ ...column, items: column.items.map(item => ({ ...item, href: item.href?.startsWith('#') ? home + item.href : item.href })) })) },
+};
+const sectionAnchor = section === 'services' ? '#tjanster' : '#referenser';
+---
+<Base t={t} structuredData={structuredData}>
+  <Nav t={t} />
+  <main>
+    <article class="section detail-page">
+      <div class="container detail-container">
+        <nav class="detail-breadcrumb" aria-label="Brödsmulor">
+          <a href={home}>{detailCopy.home}</a><span aria-hidden="true"> / </span>
+          <a href={home + sectionAnchor}>{detailCopy[section]}</a>
+        </nav>
+        <h1 class="display-section">{title}</h1>
+        <p class="detail-location">{detailCopy.location}</p>
+        <slot />
+        <div class="detail-contact">
+          <a class="cta" href={home + '#kontakt'}>{detailCopy.contact} →</a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <Footer t={t} />
+</Base>

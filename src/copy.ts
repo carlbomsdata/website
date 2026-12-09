@@ -67,7 +67,7 @@ export interface Copy {
   };
   services: {
     title: string;
-    items: { icon: string; title: string; body: string; chips: string[] }[];
+    items: { slug: string; icon: string; title: string; body: string; chips: string[] }[];
   };
   reasons: {
     title: string;
@@ -77,6 +77,7 @@ export interface Copy {
     title: string;
     labels: { tech: string; challenge: string; solution: string; result: string };
     items: {
+      slug: string;
       category: string;
       client: string;
       title: string;
@@ -131,10 +132,10 @@ const sv: Copy = {
   home: '/',
 
   meta: {
-    title: 'Carlboms Data — Systemintegration för tillverkningsindustrin',
+    title: 'Carlboms Data AB – Systemintegration och industriell IT/OT i Lund',
     description:
       'Jag hjälper tillverkningsföretag med MES/ERP-integration, systemintegration och ' +
-      'specialutvecklade verktyg som får IT och automation att fungera tillsammans.',
+      'specialutvecklade verktyg som får IT och automation att fungera tillsammans. Baserat i Lund, uppdrag i hela Sverige.',
   },
 
   nav: {
@@ -146,10 +147,10 @@ const sv: Copy = {
   },
 
   hero: {
-    title: 'Konsult inom Systemintegration',
+    title: 'Systemintegration för tillverkningsindustrin',
     lead:
       'Jag hjälper tillverkningsföretag med MES/ERP-integration, systemintegration och ' +
-      'specialutvecklade verktyg.',
+      'specialutvecklade verktyg. Carlboms Data AB är baserat i Lund och arbetar med kunder i hela Sverige.',
     cta: 'Boka ett rådgivningssamtal',
     ctaHref: '#kontakt',
     ctaSecondary: 'Se tjänster',
@@ -161,6 +162,7 @@ const sv: Copy = {
     items: [
       {
         icon: 'git-merge',
+        slug: 'mes-erp-integration',
         title: 'MES/ERP-integration',
         body:
           'Jag kopplar samman produktionssystem, affärssystem och databaser så att ' +
@@ -169,6 +171,7 @@ const sv: Copy = {
       },
       {
         icon: 'cpu',
+        slug: 'codesys-programmering',
         title: 'Automation & PLC',
         body:
           'Jag programmerar, felsöker och optimerar styrsystem för en stabil och effektiv ' +
@@ -177,6 +180,7 @@ const sv: Copy = {
       },
       {
         icon: 'monitor',
+        slug: 'scada-hmi',
         title: 'HMI, SCADA & övervakning',
         body:
           'Jag utvecklar operatörsgränssnitt och övervakning som ger rätt information till ' +
@@ -185,12 +189,14 @@ const sv: Copy = {
       },
       {
         icon: 'code',
+        slug: 'specialutvecklade-verktyg',
         title: 'Specialutvecklade verktyg',
         body: 'Jag utvecklar verktyg för de behov där standardlösningar inte räcker.',
         chips: ['C# / .NET', 'Python', 'JavaScript', 'SQL'],
       },
       {
         icon: 'shield-check',
+        slug: 'natverk-fjarratkomst',
         title: 'Nätverk & fjärråtkomst',
         body:
           'Jag skapar säker fjärråtkomst till maskiner och produktionssystem så att ' +
@@ -199,9 +205,24 @@ const sv: Copy = {
       },
       {
         icon: 'search',
+        slug: 'felsokning-optimering',
         title: 'Felsökning & optimering',
         body: 'Jag hittar grundorsaken till problemen — även när flera system är inblandade.',
         chips: ['Root-cause-analys', 'Prestanda', 'Kodgranskning', 'Akut support'],
+      },
+      {
+        icon: 'monitor',
+        slug: 'modernisering-industrisystem',
+        title: 'Modernisering & virtualisering',
+        body: 'Jag undersöker hur äldre industrisystem och programvara kan bevaras på ny hårdvara.',
+        chips: ['Windows XP Embedded', 'VMware', 'Virtualisering'],
+      },
+      {
+        icon: 'git-merge',
+        slug: 'industriell-etikettutskrift',
+        title: 'Industriell etikettutskrift',
+        body: 'Jag integrerar etikettutskrift med befintliga produktionssystem och affärssystem.',
+        chips: ['Etikettmallar', 'ERP / MES', 'SQL / REST'],
       },
     ],
   },
@@ -238,6 +259,7 @@ const sv: Copy = {
     },
     items: [
       {
+        slug: 'overvakning-industrifordon',
         category: 'Övervakning & loggning',
         client: 'Tillverkare av tunga industrifordon',
         title: 'Full koll på tunga fordon.',
@@ -253,6 +275,7 @@ const sv: Copy = {
           'produktionsstopp. Samtidigt sparades driftdata för analys och uppföljning.',
       },
       {
+        slug: 'virtualisering-visionsystem',
         category: 'Modernisering & virtualisering',
         client: 'Tillverkningsföretag med äldre visionsystem',
         title: 'Ett äldre visionsystem i fortsatt drift.',
@@ -275,6 +298,7 @@ const sv: Copy = {
           'applikationen eller automationsutrustningen.',
       },
       {
+        slug: 'saker-fjarratkomst',
         category: 'Säker fjärråtkomst',
         client: 'Industriföretag med geografiskt spridda anläggningar',
         title: 'Närhet på distans för snabbare felsökning.',
@@ -290,6 +314,7 @@ const sv: Copy = {
           '15 minuter.',
       },
       {
+        slug: 'etikettutskrift-lager',
         category: 'Lagerautomation',
         client: 'Tillverkningsföretag med lagerverksamhet',
         title: 'Rätt etikett på rätt plats — varje gång.',
@@ -306,6 +331,7 @@ const sv: Copy = {
           'nya etiketter direkt när behovet uppstod.',
       },
       {
+        slug: 'optimering-styrsystem',
         category: 'Optimering',
         client: 'Svensk kabeltillverkare',
         title: 'Nytt liv i gamla styrsystem.',
@@ -409,3 +435,251 @@ const sv: Copy = {
 };
 
 export const copy: Record<Lang, Copy> = { sv };
+
+export interface ServiceDetail {
+  title: string;
+  description: string;
+  lead: string;
+  deliverables: string[];
+  question: string;
+  answer: string;
+  cases: string[];
+  related: string[];
+}
+
+export interface CaseDetail {
+  title: string;
+  description: string;
+  context: string;
+  services: string[];
+}
+
+export const serviceDetails: Record<string, ServiceDetail> = {
+  "mes-erp-integration": {
+    "title": "MES- och ERP-integration för tillverkningsindustrin",
+    "description": "Koppla samman MES, ERP, maskiner och databaser. Carlboms Data i Lund utvecklar integrationer för tillverkningsföretag i Sverige.",
+    "lead": "Jag hjälper er att få produktionssystem och affärssystem att utbyta information utan manuell dubbelregistrering. Integrationen anpassas till de system och gränssnitt ni redan har.",
+    "deliverables": [
+      "Kartlägga dataflöden, systemversioner och tillgängliga gränssnitt innan implementation.",
+      "Läsa och överföra information via dokumenterade REST-API:er, SQL och ODBC när systemen stödjer det.",
+      "Utveckla och testa automatiserade flöden för exempelvis orderdata, produktionsrapportering eller etikettunderlag.",
+      "Planera felhantering, loggning och överlämning så att lösningen går att förvalta."
+    ],
+    "question": "Hur ansluts äldre system?",
+    "answer": "Det beror på vilka gränssnitt, databaser och versioner som finns. Jag börjar med att undersöka dessa innan jag föreslår en lösning.",
+    "cases": [
+      "etikettutskrift-lager"
+    ],
+    "related": [
+      "industriell-etikettutskrift",
+      "specialutvecklade-verktyg"
+    ]
+  },
+  "codesys-programmering": {
+    "title": "CODESYS-programmering och felsökning av PLC",
+    "description": "PLC-programmering i CODESYS, Structured Text och CAN/J1939 för industrimaskiner. Carlboms Data, Lund.",
+    "lead": "Jag hjälper maskinbyggare och tillverkningsföretag med programmering, felsökning och förbättring av befintliga styrsystem. CODESYS, Structured Text och CAN-baserad kommunikation är tekniker jag arbetar med.",
+    "deliverables": [
+      "Utveckla och ändra PLC-program i befintliga automationsprojekt.",
+      "Analysera kommunikationsproblem på CAN-buss och J1939 i mobila industrimaskiner.",
+      "Undersöka styrlogik, signaler, fel och gränssnitt mot operatörssystem.",
+      "Planera provning och driftsättning tillsammans med er, utifrån maskinens risker och förutsättningar."
+    ],
+    "question": "Kan ni arbeta vidare med ett befintligt PLC-program?",
+    "answer": "Ja, när projektfiler, rätt utvecklingsmiljö och åtkomst finns tillgängliga. Systemversion, hårdvara och säkerhetskrav behöver verifieras i varje uppdrag.",
+    "cases": [
+      "overvakning-industrifordon"
+    ],
+    "related": [
+      "scada-hmi",
+      "felsokning-optimering"
+    ]
+  },
+  "scada-hmi": {
+    "title": "HMI, SCADA och industriell övervakning",
+    "description": "Utveckling och förbättring av operatörsgränssnitt, SCADA, webb-HMI och driftövervakning för industrin.",
+    "lead": "Jag utvecklar operatörsgränssnitt och övervakning som gör driftstatus, larm och historik tillgängliga för rätt person. Det kan vara ett befintligt HMI eller en kompletterande webbaserad lösning.",
+    "deliverables": [
+      "Utveckla och förbättra operatörsgränssnitt.",
+      "Samla och visa driftdata och larm från maskiner och produktionssystem.",
+      "Skapa överblick över historiska mätvärden och händelser för felsökning.",
+      "Utreda integration med befintliga styrsystem och val av visualiseringslösning."
+    ],
+    "question": "Vilka tekniker arbetar du med?",
+    "answer": "Bland annat WinCC, FUXA, webb-HMI, Grafana och Node-RED. Val av teknik utgår från er anläggning och befintliga system.",
+    "cases": [
+      "overvakning-industrifordon"
+    ],
+    "related": [
+      "codesys-programmering",
+      "natverk-fjarratkomst"
+    ]
+  },
+  "specialutvecklade-verktyg": {
+    "title": "Specialutvecklad programvara för tillverkningsindustrin",
+    "description": "Kundanpassade verktyg i C#/.NET, Python, JavaScript och SQL för produktion, lager och industriell IT.",
+    "lead": "Jag utvecklar programvara när en standardlösning inte räcker eller när befintliga system behöver kompletteras. Det kan handla om att automatisera en manuell process, koppla ihop två system eller skapa ett verktyg för operatörer och tekniker.",
+    "deliverables": [
+      "Kartlägga problemet, användarnas arbetsflöde och vilka system verktyget måste samverka med.",
+      "Utveckla applikationer och integrationsverktyg i bland annat C#/.NET, Python, JavaScript och SQL.",
+      "Testa mot överenskomna krav och dokumentera lösningen för överlämning.",
+      "Förbättra befintlig kod när det är mer ändamålsenligt än att bygga nytt."
+    ],
+    "question": "Måste vi byta ut våra befintliga system?",
+    "answer": "Nej, inte nödvändigtvis. Jag undersöker om det går att komplettera dem med ett avgränsat verktyg eller en integration.",
+    "cases": [
+      "optimering-styrsystem",
+      "etikettutskrift-lager"
+    ],
+    "related": [
+      "mes-erp-integration",
+      "felsokning-optimering"
+    ]
+  },
+  "natverk-fjarratkomst": {
+    "title": "Säker fjärråtkomst till industrimaskiner",
+    "description": "Fjärråtkomst, WireGuard VPN och industriell nätverksintegration för service av maskiner och produktionssystem.",
+    "lead": "Jag hjälper industriföretag att skapa kontrollerad fjärråtkomst till maskiner och anläggningar. Målet är att tekniker ska kunna felsöka utan onödiga resor, med en lösning anpassad till nätverket och verksamhetens säkerhetskrav.",
+    "deliverables": [
+      "Kartlägga befintliga nätverk, användare och åtkomstbehov.",
+      "Utforma VPN-baserad fjärråtkomst med exempelvis WireGuard och lämplig nätverkssegmentering.",
+      "Verifiera kommunikation till den utrustning som tekniker behöver nå.",
+      "Dokumentera anslutning och förvaltning samt testa åtkomst tillsammans med kunden."
+    ],
+    "question": "Behöver maskinen exponeras direkt mot internet?",
+    "answer": "Nej, utgångspunkten är att undvika direkt exponering och i stället använda kontrollerad åtkomst. Den slutliga lösningen måste bedömas mot nätverks- och säkerhetskraven.",
+    "cases": [
+      "saker-fjarratkomst"
+    ],
+    "related": [
+      "scada-hmi",
+      "felsokning-optimering"
+    ]
+  },
+  "felsokning-optimering": {
+    "title": "Felsökning och optimering av industriella IT- och styrsystem",
+    "description": "Grundorsaksanalys, kodgranskning och prestandafelsökning av industriella system, programvara och kommunikation.",
+    "lead": "När flera system samverkar är det inte alltid tydligt var ett fel uppstår. Jag hjälper till att undersöka hela kedjan, från kommunikation och databaser till applikationer och styrsystem.",
+    "deliverables": [
+      "Kartlägga felbild, beroenden och när problemet uppstår.",
+      "Analysera loggar, kod, kommunikation och prestanda.",
+      "Avgränsa grundorsaken och föreslå riktade åtgärder.",
+      "Verifiera åtgärden i en lämplig testmiljö eller tillsammans med kunden."
+    ],
+    "question": "Måste ett långsamt system ersättas?",
+    "answer": "Inte alltid. Det kan räcka att optimera befintlig kod eller åtgärda en flaskhals. Först behöver vi fastställa vad som orsakar problemet.",
+    "cases": [
+      "optimering-styrsystem",
+      "virtualisering-visionsystem"
+    ],
+    "related": [
+      "modernisering-industrisystem",
+      "codesys-programmering"
+    ]
+  },
+  "modernisering-industrisystem": {
+    "title": "Virtualisering av äldre industridatorer och Windows XP",
+    "description": "Modernisera äldre industrisystem och undersök möjligheten att virtualisera Windows XP Embedded på ny hårdvara.",
+    "lead": "När en äldre industridator går sönder kan det vara svårt eller dyrt att ersätta hela systemet. Jag undersöker om befintlig programvara kan bevaras genom virtualisering, migrering eller riktade förbättringar.",
+    "deliverables": [
+      "Inventera operativsystem, diskar, licenser, drivrutiner och beroenden till fysisk utrustning.",
+      "Bedöma om en befintlig fysisk miljö kan återskapas som virtuell maskin.",
+      "Kontrollera nätverks- och seriekommunikation, gränssnitt och funktion före övergång.",
+      "Planera säkerhetskopiering, återställning och isolering av operativsystem som saknar säkerhetsstöd."
+    ],
+    "question": "Går det alltid att virtualisera en industridator?",
+    "answer": "Nej. Tidkritiska funktioner, specialkort, licenser, drivrutiner och externa gränssnitt kan begränsa möjligheten. Därför behöver varje system undersökas och provas.",
+    "cases": [
+      "virtualisering-visionsystem",
+      "optimering-styrsystem"
+    ],
+    "related": [
+      "felsokning-optimering",
+      "specialutvecklade-verktyg"
+    ]
+  },
+  "industriell-etikettutskrift": {
+    "title": "Automatiserad etikettutskrift i produktion och lager",
+    "description": "Integrera etikettutskrift med affärssystem, produktionssystem och databaser. Utveckling och anpassning för industrin.",
+    "lead": "Jag hjälper tillverkningsföretag att automatisera etikettutskrift så att rätt information hämtas och rätt etikett skrivs ut för varje produkt. Lösningen anpassas till befintliga dataflöden, etikettmallar och skrivare.",
+    "deliverables": [
+      "Kartlägga vilka system som tillhandahåller produkt- och orderinformation.",
+      "Integrera utskriftsflöden med befintliga applikationer, API:er eller databaser.",
+      "Utveckla etikettmallar och verktyg för att hantera dem.",
+      "Testa att utskriften innehåller rätt uppgifter i de situationer som förekommer i produktion och lager."
+    ],
+    "question": "Kan vi automatisera utskrifter från befintligt affärssystem?",
+    "answer": "Ja, om nödvändig information kan nås på ett lämpligt sätt. Jag undersöker era gränssnitt, mallar, skrivare och krav innan en lösning föreslås.",
+    "cases": [
+      "etikettutskrift-lager"
+    ],
+    "related": [
+      "mes-erp-integration",
+      "specialutvecklade-verktyg"
+    ]
+  }
+};
+
+export const caseDetails: Record<string, CaseDetail> = {
+  "overvakning-industrifordon": {
+    "title": "Webbaserad övervakning och loggning av tunga industrifordon",
+    "description": "Kundcase: övervakning av industrifordon med J1939 CAN, CODESYS, Node-RED, webb-HMI och Grafana.",
+    "context": "Projektet visar hur data från mobila industrimaskiner kan göras tillgänglig i ett webbaserat gränssnitt utan att tekniker behöver vara vid fordonet. Historik är särskilt värdefull när ett intermittent problem inte går att återskapa på begäran.",
+    "services": [
+      "codesys-programmering",
+      "scada-hmi",
+      "natverk-fjarratkomst"
+    ]
+  },
+  "virtualisering-visionsystem": {
+    "title": "Virtualisering av ett äldre visionsystem med Windows XP Embedded",
+    "description": "Kundcase: återställning av ett visionsystem på ny hårdvara genom virtualisering av en äldre Windows XP Embedded-miljö.",
+    "context": "En ny dator löser inte automatiskt problemet när applikationen och kringutrustningen bygger på en äldre systemmiljö. I det här projektet bevarades den befintliga miljön. Teknikerna i systemet omfattade bland annat GigE Vision, WAGO PLC och seriell kommunikation.",
+    "services": [
+      "modernisering-industrisystem",
+      "felsokning-optimering"
+    ]
+  },
+  "saker-fjarratkomst": {
+    "title": "Säker fjärråtkomst för felsökning av industrianläggningar",
+    "description": "Kundcase: kontrollerad fjärråtkomst med WireGuard och VLAN som minskade behovet av resor vid felsökning.",
+    "context": "Projektet visar värdet av att skapa fjärråtkomst till redan installerad utrustning. I stället för att börja varje felsökning med en resa kunde teknikerna komma åt utrustningen från kontoret. Resultatet nedan gäller det aktuella kundfallet, inte en generell tidsbesparing.",
+    "services": [
+      "natverk-fjarratkomst",
+      "felsokning-optimering"
+    ]
+  },
+  "etikettutskrift-lager": {
+    "title": "Integrerad och automatiserad etikettutskrift i tillverkning och lager",
+    "description": "Kundcase: tre separata utskriftssystem ersattes med ett integrerat flöde för etiketter och etikettmallar.",
+    "context": "I det här fallet var utmaningen inte bara att skriva ut etiketter, utan att säkerställa att rätt produktinformation användes vid varje utskrift. Genom att samla utskriftsflödet och ge användarna möjlighet att ändra mallar kunde kunden förenkla etiketthanteringen.",
+    "services": [
+      "industriell-etikettutskrift",
+      "mes-erp-integration",
+      "specialutvecklade-verktyg"
+    ]
+  },
+  "optimering-styrsystem": {
+    "title": "Optimering av ett äldre egenutvecklat styrsystem",
+    "description": "Kundcase: kodoptimering i ett befintligt C#/.NET- och WPF-baserat styrsystem hos en kabeltillverkare.",
+    "context": "Ett system som blivit långsamt behöver inte alltid ersättas. Här var det möjligt att arbeta vidare med den befintliga applikationen. Det gjorde att kunden kunde fortsätta använda systemet i stället för att börja om med ett nytt.",
+    "services": [
+      "felsokning-optimering",
+      "modernisering-industrisystem",
+      "specialutvecklade-verktyg"
+    ]
+  }
+};
+
+export const detailCopy = {
+  home: 'Startsida',
+  services: 'Tjänster',
+  cases: 'Referenser',
+  serviceLink: 'Läs om tjänsten',
+  caseLink: 'Läs kundcaset',
+  deliverables: 'Det här kan jag hjälpa er med',
+  relatedCases: 'Exempel på genomförda projekt',
+  relatedServices: 'Relaterade tjänster',
+  contact: 'Berätta om er utmaning',
+  location: 'Carlboms Data AB · Lund · Uppdrag i hela Sverige',
+};

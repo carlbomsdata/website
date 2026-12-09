@@ -4,11 +4,13 @@ import Nav from '~/components/Nav.astro';
 import Landing from '~/components/Landing.astro';
 import Footer from '~/components/Footer.astro';
 import { copy } from '~/copy';
+import { organizationSchema } from '~/seo';
+import '~/styles/details.css';
 
 const t = copy.sv;
 ---
 
-<Base t={t}>
+<Base t={t} structuredData={organizationSchema} >
   <Nav t={t} />
   <main>
     <Landing t={t} />

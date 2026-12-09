@@ -1,0 +1,32 @@
+---
+import DetailLayout from '~/components/DetailLayout.astro';
+import { copy, detailCopy, serviceDetails, caseDetails } from '~/copy';
+import { servicePath, casePath, serviceSchema } from '~/seo';
+import { url } from '~/site';
+
+export function getStaticPaths() {
+  return copy.sv.services.items.map(service => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service } = Astro.props;
+const detail = serviceDetails[service.slug];
+---
+<DetailLayout title={detail.title} description={detail.description} section="services" structuredData={serviceSchema(service.slug)}>
+  <p class="lead detail-lead">{detail.lead}</p>
+  <div class="detail-chips">{service.chips.map(chip => <span class="chip">{chip}</span>)}</div>
+  <section class="detail-section">
+    <h2>{detailCopy.deliverables}</h2>
+    <ul class="ticks">{detail.deliverables.map(item => <li>{item}</li>)}</ul>
+  </section>
+  <section class="detail-section">
+    <h2>{detail.question}</h2>
+    <p>{detail.answer}</p>
+  </section>
+  <section class="detail-section">
+    <h2>{detailCopy.relatedCases}</h2>
+    <ul class="detail-list">{detail.cases.map(slug => <li><a href={url(casePath(slug))}>{caseDetails[slug].title}</a></li>)}</ul>
+  </section>
+  <section class="detail-section">
+    <h2>{detailCopy.relatedServices}</h2>
+    <ul class="detail-list">{detail.related.map(slug => <li><a href={url(servicePath(slug))}>{serviceDetails[slug].title}</a></li>)}</ul>
+  </section>
+</DetailLayout>

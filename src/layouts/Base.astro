@@ -12,10 +12,12 @@ export interface Props {
   t: Copy;
   /** Set on pages that are addresses rather than content, such as 404. */
   noindex?: boolean;
+  structuredData?: Record<string, unknown>;
 }
 
-const { t, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const { t, noindex = false, structuredData } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/+$/, '') + '/';
+const canonical = new URL(pathname, Astro.site).toString();
 
 // The social preview, if the site has one. Resolved at build time, so a site
 // without src/assets/images/og.png simply emits no og:image rather than a link
@@ -49,6 +51,7 @@ const ogImage = ogEntry ? new URL(ogEntry.src, Astro.site).toString() : undefine
     <meta property="og:url" content={canonical} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    {!noindex && structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
 
     {
       /* Every language the page exists in, so one language's search result does
