@@ -9,7 +9,8 @@
  * shared by construction.
  */
 import Contact from '~/components/Contact.astro';
-import type { Copy } from '~/copy';
+import { caseDetails, detailCopy, type Copy } from '~/copy';
+import { url } from '~/site';
 
 export interface Props {
   t: Copy;
@@ -97,6 +98,7 @@ const icons: Record<string, string> = {
             </div>
             <h3 class="display-card">{service.title}</h3>
             <p class="service-body">{service.body}</p>
+            <p><a class="detail-link" href={url(`/tjanster/${service.slug}/`)} >{detailCopy.serviceLink} {service.title.toLocaleLowerCase('sv-SE')} →</a></p>
             <div class="service-chips">
               {service.chips.map((chip) => (
                 <span class="chip">{chip}</span>
@@ -164,6 +166,7 @@ const icons: Record<string, string> = {
               </div>
               <h3 class="case-title">{project.title}</h3>
               <div class="case-client">{project.client}</div>
+              <p><a class="detail-link" href={url(`/referenser/${project.slug}/`)} >{detailCopy.caseLink} {caseDetails[project.slug].title} →</a></p>
               <div class="case-tech">
                 <div class="case-tech-label">{t.cases.labels.tech}</div>
                 <div class="case-tech-chips">

@@ -1,8 +1,7 @@
 name: Deploy to GitHub Pages
 
-# Identical in carlbomsdata/website and carlbomsdata/rowmantic-print-web,
-# so both sites publish the same way. Pull requests build but do not deploy,
-# which catches a broken page before it is the live one.
+# Pull requests build and run the website-specific SEO checks but do not
+# deploy, which catches a broken page before it is the live one.
 
 on:
   push:
@@ -34,6 +33,8 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+
+      - run: npm run test:seo
 
       - name: Upload artifact
         if: github.event_name != 'pull_request'
