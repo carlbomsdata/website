@@ -55,7 +55,7 @@ export interface Copy {
   alternates?: { hreflang: string; href: string }[];
 
   meta: { title: string; description: string };
-  nav: { links: NavLink[]; cta: string; ctaHref: string; tools?: string; toolsHref?: string };
+  nav: { links: NavLink[]; cta: string; ctaHref: string; tools?: string; toolsHref?: string; overviewServices?: string; overviewReferences?: string; overviewTools?: string; toolsSections?: NavLink[] };
 
   hero: {
     title: string;
@@ -148,6 +148,15 @@ const sv: Copy = {
     ctaHref: '/#kontakt',
     tools: 'Verktyg',
     toolsHref: '/tools',
+    overviewServices: 'Alla tjänster',
+    overviewReferences: 'Alla referenser',
+    overviewTools: 'Alla verktyg',
+    toolsSections: [
+      { href: '/tools/#ai', label: 'AI' },
+      { href: '/tools/#webbappar', label: 'Webbappar' },
+      { href: '/tools/#program', label: 'Program' },
+      { href: '/tools/#kommersiellt', label: 'Kommersiellt' },
+    ],
   },
 
   hero: {

@@ -12,12 +12,24 @@ assert.ok(read('dist/robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'
 const fileFor = pathname => join('dist', pathname.replace(/^\//, ''), 'index.html');
 const home = read(fileFor('/'));
 function checkNav(html, loc) {
-  const menu = html.match(/<details\b[^>]*data-mobile-menu[^>]*>([\s\S]*?)<\/details>/)?.[1];
-  assert.ok(menu, 'Missing mobile menu: ' + loc);
-  assert.ok(/<summary\b/.test(menu), 'Missing mobile menu toggle: ' + loc);
-  for (const href of ['/#tjanster', '/#referenser', '/#om', '/tools', '/#kontakt']) {
-    assert.ok(menu.includes('href="' + href + '"'), 'Missing navigation link ' + href + ': ' + loc);
+  assert.ok(/<details\b[^>]*data-mobile-menu/.test(html), 'Missing mobile menu: ' + loc);
+  for (const surface of ['desktop', 'mobile']) {
+    const nav = html.match(new RegExp('<nav\\b[^>]*data-nav-surface="' + surface + '"[^>]*>([\\s\\S]*?)<\\/nav>'))?.[1];
+    assert.ok(nav, 'Missing ' + surface + ' navigation: ' + loc);
+    const expected = {
+      services: ['/#tjanster', ...urls.map(url => new URL(url).pathname).filter(path => path.startsWith('/tjanster/'))],
+      references: ['/#referenser', ...urls.map(url => new URL(url).pathname).filter(path => path.startsWith('/referenser/'))],
+      tools: ['/tools', '/tools/#ai', '/tools/#webbappar', '/tools/#program', '/tools/#kommersiellt'],
+    };
+    for (const [name, links] of Object.entries(expected)) {
+      const group = nav.match(new RegExp('<details\\b[^>]*data-nav-dropdown="' + name + '"[^>]*>([\\s\\S]*?)<\\/details>'))?.[1];
+      assert.ok(group && /<summary\b/.test(group), 'Missing dropdown ' + name + ': ' + surface + ' ' + loc);
+      for (const href of links) assert.ok(group.includes('href="' + href + '"'), 'Missing dropdown link ' + href + ': ' + surface + ' ' + loc);
+    }
+    assert.ok(nav.includes('href="/#om"'), 'Missing about link: ' + surface + ' ' + loc);
+    if (surface === 'mobile') assert.ok(nav.includes('href="/#kontakt"'), 'Missing mobile contact link: ' + loc);
   }
+  assert.ok(html.includes('href="/#kontakt"'), 'Missing contact link: ' + loc);
 }
 const titles = new Set();
 const descriptions = new Set();
@@ -53,5 +65,7 @@ for (const loc of urls) {
 }
 assert.ok(!urls.some(url => /\/tools\/?$|\/404\/?$/.test(url)), 'Noindex route in sitemap');
 assert.ok(/noindex/.test(read(fileFor('/tools/'))), 'Tools index policy changed');
-checkNav(read(fileFor('/tools/')), '/tools/');
+const toolsHtml = read(fileFor('/tools/'));
+checkNav(toolsHtml, '/tools/');
+for (const id of ['ai', 'webbappar', 'program', 'kommersiellt']) assert.ok(toolsHtml.includes('id="' + id + '"'), 'Missing tools anchor: ' + id);
 console.log('SEO checks passed: ' + urls.length + ' indexable pages');
