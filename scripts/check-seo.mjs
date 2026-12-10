@@ -11,6 +11,14 @@ assert.equal(new Set(urls).size, urls.length, 'Duplicate sitemap URLs');
 assert.ok(read('dist/robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'));
 const fileFor = pathname => join('dist', pathname.replace(/^\//, ''), 'index.html');
 const home = read(fileFor('/'));
+function checkNav(html, loc) {
+  const menu = html.match(/<details\b[^>]*data-mobile-menu[^>]*>([\s\S]*?)<\/details>/)?.[1];
+  assert.ok(menu, 'Missing mobile menu: ' + loc);
+  assert.ok(/<summary\b/.test(menu), 'Missing mobile menu toggle: ' + loc);
+  for (const href of ['/#tjanster', '/#referenser', '/#om', '/tools', '/#kontakt']) {
+    assert.ok(menu.includes('href="' + href + '"'), 'Missing navigation link ' + href + ': ' + loc);
+  }
+}
 const titles = new Set();
 const descriptions = new Set();
 for (const loc of urls) {
@@ -20,6 +28,7 @@ for (const loc of urls) {
   const file = fileFor(u.pathname);
   assert.ok(existsSync(file), 'Missing sitemap page: ' + loc);
   const html = read(file);
+  checkNav(html, loc);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, 'Expected one H1: ' + loc);
   assert.ok(html.includes('rel="canonical" href="' + loc + '"'), 'Canonical mismatch: ' + loc);
   assert.ok(!/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(html), 'Noindex in sitemap: ' + loc);
@@ -44,4 +53,5 @@ for (const loc of urls) {
 }
 assert.ok(!urls.some(url => /\/tools\/?$|\/404\/?$/.test(url)), 'Noindex route in sitemap');
 assert.ok(/noindex/.test(read(fileFor('/tools/'))), 'Tools index policy changed');
+checkNav(read(fileFor('/tools/')), '/tools/');
 console.log('SEO checks passed: ' + urls.length + ' indexable pages');
