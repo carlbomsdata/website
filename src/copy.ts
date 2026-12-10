@@ -139,9 +139,13 @@ const sv: Copy = {
   },
 
   nav: {
-    links: [],
+    links: [
+      { href: '/#tjanster', label: 'Tjänster' },
+      { href: '/#referenser', label: 'Referenser' },
+      { href: '/#om', label: 'Om mig' },
+    ],
     cta: 'Boka rådgivning',
-    ctaHref: '#kontakt',
+    ctaHref: '/#kontakt',
     tools: 'Verktyg',
     toolsHref: '/tools',
   },

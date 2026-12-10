@@ -1,8 +1,7 @@
 ---
 /**
- * The sticky header. Identical in both repositories: the brand word, the link
- * list, the language toggle and the call to action all come from the copy
- * object, and a site that has no links or no second language passes none.
+ * The sticky header. Desktop links and the mobile disclosure use the same
+ * navigation copy, including tools and the contact CTA.
  */
 import { url } from '~/site';
 import type { Copy } from '~/copy';
@@ -23,9 +22,9 @@ const { t } = Astro.props;
 
     {
       t.nav.links.length > 0 && (
-        <nav class="nav-links">
+        <nav class="nav-links" aria-label="Huvudnavigation">
           {t.nav.links.map((link) => (
-            <a href={link.href}>{link.label}</a>
+            <a href={url(link.href)}>{link.label}</a>
           ))}
         </nav>
       )
@@ -54,5 +53,92 @@ const { t } = Astro.props;
         </svg>
       </a>
     </div>
+    <details class="nav-mobile" data-mobile-menu>
+      <summary class="nav-mobile-toggle" aria-label="Meny">
+        <svg class="nav-menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg class="nav-close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </summary>
+      <nav class="nav-mobile-panel" aria-label="Mobilnavigation">
+        {t.nav.links.map(link => <a href={url(link.href)}>{link.label}</a>)}
+        {t.nav.tools && t.nav.toolsHref && <a href={url(t.nav.toolsHref)}>{t.nav.tools}</a>}
+        {t.other && <a href={url(t.other.href)}>{t.other.label}</a>}
+        <a class="cta" href={t.nav.ctaHref}>{t.nav.cta}</a>
+      </nav>
+    </details>
   </div>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
+  if (menu) {
+    menu.addEventListener('click', event => {
+      if (event.target instanceof Element && event.target.closest('a')) menu.open = false;
+    });
+    document.addEventListener('click', event => {
+      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    const desktop = window.matchMedia('(min-width: 1101px)');
+    desktop.addEventListener('change', event => { if (event.matches) menu.open = false; });
+  }
+</script>
+
+<style>
+  .nav-mobile { display: none; }
+  .nav-mobile-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    list-style: none;
+    cursor: pointer;
+    color: var(--color-ink);
+    border-radius: 8px;
+  }
+  .nav-mobile-toggle::-webkit-details-marker { display: none; }
+  .nav-mobile-toggle::marker { content: ''; }
+  .nav-mobile-toggle:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+  .nav-close-icon, .nav-mobile[open] .nav-menu-icon { display: none; }
+  .nav-mobile[open] .nav-close-icon { display: block; }
+  .nav-mobile-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    gap: 4px;
+    padding: 12px max(16px, calc((100% - 1120px) / 2)) 20px;
+    background: var(--color-canvas, #fff);
+    border-bottom: 1px solid var(--color-hairline);
+    box-shadow: var(--elev-3);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+  }
+  .nav-mobile-panel a:not(.cta) {
+    color: var(--color-ink);
+    text-decoration: none;
+    padding: 13px 10px;
+    border-radius: 6px;
+  }
+  .nav-mobile-panel a:not(.cta):hover { background: var(--color-canvas-soft); }
+  .nav-mobile-panel .cta { justify-content: center; margin-top: 8px; }
+  @media (max-width: 1100px) {
+    .nav-links, .nav-right { display: none; }
+    .nav-mobile { display: block; }
+    .nav-inner { gap: 12px; }
+  }
+  @media (min-width: 1101px) {
+    .nav-inner { gap: 16px; }
+    .nav-links { gap: 20px; }
+    .nav-links a { white-space: nowrap; }
+  }
+</style>
