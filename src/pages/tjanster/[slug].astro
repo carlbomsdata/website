@@ -3,6 +3,7 @@ import DetailLayout from '~/components/DetailLayout.astro';
 import { copy, detailCopy, serviceDetails, caseDetails } from '~/copy';
 import { servicePath, casePath, serviceSchema } from '~/seo';
 import { url } from '~/site';
+import { toolByKey } from '~/tools';
 
 export function getStaticPaths() {
   return copy.sv.services.items.map(service => ({ params: { slug: service.slug }, props: { service } }));
@@ -18,6 +19,14 @@ const detail = serviceDetails[service.slug];
     <ul class="ticks">{detail.deliverables.map(item => <li>{item}</li>)}</ul>
   </section>
   {detail.product && <section class="detail-section"><h2>{detail.product.name}</h2><p>{detail.product.body}</p></section>}
+  {detail.tools && (
+    <section class="detail-section">
+      <h2>{detailCopy.tools}</h2>
+      <ul class="detail-list">{detail.tools.map(key => toolByKey[key]).map(tool => (
+        <li>{tool.publicUrl ? <a href={tool.publicUrl}>{tool.name}</a> : <strong>{tool.name}</strong>}: {tool.short}{tool.licensed && ` (${detailCopy.toolLicensed})`}</li>
+      ))}</ul>
+    </section>
+  )}
   <section class="detail-section">
     <h2>{detail.question}</h2>
     <p>{detail.answer}</p>
@@ -29,5 +38,9 @@ const detail = serviceDetails[service.slug];
   <section class="detail-section">
     <h2>{detailCopy.relatedServices}</h2>
     <ul class="detail-list">{detail.related.map(slug => <li><a href={url(servicePath(slug))}>{serviceDetails[slug].title}</a></li>)}</ul>
+  </section>
+  <section class="detail-section">
+    <h2>{detailCopy.engagementTitle}</h2>
+    <p>{detailCopy.engagementBody}</p>
   </section>
 </DetailLayout>

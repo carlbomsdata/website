@@ -71,6 +71,11 @@ for (const loc of urls) {
     }
     assert.equal((main.provider ?? main.publisher)['@id'], org['@id'], 'Detail page not linked to the Organization: ' + loc);
   }
+  if (u.pathname.startsWith('/tjanster/')) {
+    assert.equal((html.match(/<h2>Så går ett uppdrag till<\/h2>/g) || []).length, 1, 'Missing engagement section: ' + loc);
+    const tools = html.match(/<h2>Egna verktyg<\/h2>([\s\S]*?)<\/section>/)?.[1] ?? '';
+    for (const match of tools.matchAll(/href="([^"]+)"/g)) assert.ok(match[1].startsWith('https://'), 'Tool link is not https: ' + match[1] + ' ' + loc);
+  }
   if (u.pathname !== '/') {
     assert.ok(home.includes('href="' + u.pathname + '"'), 'Not linked from home: ' + loc);
     assert.ok(html.includes('href="/#kontakt"'), 'Missing contact link: ' + loc);
