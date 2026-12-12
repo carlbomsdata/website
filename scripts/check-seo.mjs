@@ -53,8 +53,24 @@ for (const loc of urls) {
   const raw = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)?.[1];
   assert.ok(raw, 'Missing JSON-LD: ' + loc);
   const data = JSON.parse(raw);
-  assert.equal(data.url, loc, 'JSON-LD URL mismatch: ' + loc);
-  assert.equal(data['@type'], u.pathname.startsWith('/tjanster/') ? 'Service' : u.pathname.startsWith('/referenser/') ? 'WebPage' : 'Organization');
+  const nodes = data['@graph'] ?? [data];
+  const main = nodes.find(node => node.url === loc);
+  assert.ok(main, 'JSON-LD URL mismatch: ' + loc);
+  assert.equal(main['@type'], u.pathname.startsWith('/tjanster/') ? 'Service' : u.pathname.startsWith('/referenser/') ? 'WebPage' : 'Organization');
+  const org = nodes.find(node => node['@type'] === 'Organization');
+  assert.ok(org && org['@id'] === origin + '/#organization', 'Missing Organization JSON-LD: ' + loc);
+  assert.ok(org.sameAs?.length && org.sameAs.every(link => link.startsWith('https://')), 'Organization sameAs: ' + loc);
+  assert.ok(html.includes(org.identifier.value) && html.includes(org.vatID), 'Organization numbers differ from the page: ' + loc);
+  if (u.pathname !== '/') {
+    const crumbs = nodes.find(node => node['@type'] === 'BreadcrumbList')?.itemListElement;
+    assert.equal(crumbs?.length, 3, 'Missing BreadcrumbList: ' + loc);
+    assert.equal(crumbs[2].item, loc, 'Breadcrumb does not end at the page: ' + loc);
+    for (const crumb of crumbs.slice(0, 2)) {
+      const href = new URL(crumb.item).pathname + new URL(crumb.item).hash;
+      assert.ok(html.includes('href="' + href + '">' + crumb.name + '</a>'), 'Breadcrumb not shown on the page: ' + href + ' ' + loc);
+    }
+    assert.equal((main.provider ?? main.publisher)['@id'], org['@id'], 'Detail page not linked to the Organization: ' + loc);
+  }
   if (u.pathname !== '/') {
     assert.ok(home.includes('href="' + u.pathname + '"'), 'Not linked from home: ' + loc);
     assert.ok(html.includes('href="/#kontakt"'), 'Missing contact link: ' + loc);

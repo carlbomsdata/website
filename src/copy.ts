@@ -20,6 +20,9 @@ export type Lang = 'sv';
 
 export const SITE_NAME = 'Carlboms Data AB';
 export const EMAIL = 'hello@carlbomsdata.se';
+export const ORG_NUMBER = '559494-0461';
+export const VAT_NUMBER = 'SE559494046101';
+export const FOUNDER = 'Tobias Carlbom';
 
 /**
  * The Anvil app, which forwards to SMTP2Go.
@@ -373,7 +376,7 @@ const sv: Copy = {
     ],
     sign: {
       greeting: 'Vänliga hälsningar,',
-      name: 'Tobias Carlbom',
+      name: FOUNDER,
       role: 'Grundare · Carlboms Data AB · Lund',
     },
   },
@@ -411,7 +414,7 @@ const sv: Copy = {
   },
 
   footer: {
-    tagline: 'Org.nr 559494-0461\nMomsreg.nr SE559494046101\nLund, Sverige',
+    tagline: `Org.nr ${ORG_NUMBER}\nMomsreg.nr ${VAT_NUMBER}\nLund, Sverige`,
     columns: [
       {
         title: 'Innehåll',
