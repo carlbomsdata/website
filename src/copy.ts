@@ -462,6 +462,8 @@ export interface ServiceDetail {
   cases: string[];
   related: string[];
   product?: { name: string; body: string };
+  /** Own tools shown as evidence, by key in src/tools.ts. */
+  tools?: string[];
 }
 
 export interface CaseDetail {
@@ -487,6 +489,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     "cases": [
       "etikettutskrift-lager"
     ],
+    "tools": ["opclogger"],
     "related": [
       "industriell-etikettutskrift",
       "specialutvecklade-verktyg"
@@ -507,6 +510,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     "cases": [
       "overvakning-industrifordon"
     ],
+    "tools": ["dbc-matrix-viewer", "pneumatic-calculator"],
     "related": [
       "scada-hmi",
       "felsokning-optimering"
@@ -527,6 +531,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     "cases": [
       "overvakning-industrifordon"
     ],
+    "tools": ["opclogger", "e-designer2citect", "dbf-editor"],
     "related": [
       "codesys-programmering",
       "natverk-fjarratkomst"
@@ -548,6 +553,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       "optimering-styrsystem",
       "etikettutskrift-lager"
     ],
+    "tools": ["winquick", "glass-kiosk"],
     "related": [
       "mes-erp-integration",
       "felsokning-optimering"
@@ -610,6 +616,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       "virtualisering-visionsystem",
       "optimering-styrsystem"
     ],
+    "tools": ["vhdx2vmdk", "mjolnirvss"],
     "related": [
       "felsokning-optimering",
       "specialutvecklade-verktyg"
@@ -634,6 +641,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     "cases": [
       "etikettutskrift-lager"
     ],
+    "tools": ["rowmantic-print"],
     "related": [
       "mes-erp-integration",
       "specialutvecklade-verktyg"
@@ -703,4 +711,12 @@ export const detailCopy = {
   relatedServices: 'Relaterade tjänster',
   contact: 'Berätta om er utmaning',
   location: 'Carlboms Data AB · Lund · Uppdrag i hela Sverige',
+  tools: 'Egna verktyg',
+  toolLicensed: 'licensierat verktyg, demo på begäran',
+  engagementTitle: 'Så går ett uppdrag till',
+  engagementBody:
+    'Vi börjar med ett förutsättningslöst möte där vi går igenom era behov och förutsättningar. ' +
+    'Uppdraget kan sedan genomföras till fast pris eller på löpande räkning. Jag är ' +
+    'leverantörsoberoende – inga återförsäljaravtal eller leverantörsbindningar – och ni äger ' +
+    'lösningen. Akuta insatser kan ordnas inom ramen för ett avtal.',
 };
