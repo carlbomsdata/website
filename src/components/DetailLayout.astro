@@ -4,6 +4,7 @@ import Nav from '~/components/Nav.astro';
 import Footer from '~/components/Footer.astro';
 import { copy, detailCopy } from '~/copy';
 import { url } from '~/site';
+import { sectionAnchor } from '~/seo';
 import '~/styles/details.css';
 
 interface Props {
@@ -20,7 +21,6 @@ const t = {
   nav: { ...copy.sv.nav, ctaHref: home + '#kontakt' },
   footer: { ...copy.sv.footer, columns: copy.sv.footer.columns.map(column => ({ ...column, items: column.items.map(item => ({ ...item, href: item.href?.startsWith('#') ? home + item.href : item.href })) })) },
 };
-const sectionAnchor = section === 'services' ? '#tjanster' : '#referenser';
 ---
 <Base t={t} structuredData={structuredData}>
   <Nav t={t} />
@@ -29,7 +29,7 @@ const sectionAnchor = section === 'services' ? '#tjanster' : '#referenser';
       <div class="container detail-container">
         <nav class="detail-breadcrumb" aria-label="Brödsmulor">
           <a href={home}>{detailCopy.home}</a><span aria-hidden="true"> / </span>
-          <a href={home + sectionAnchor}>{detailCopy[section]}</a>
+          <a href={home + sectionAnchor[section]}>{detailCopy[section]}</a>
         </nav>
         <h1 class="display-section">{title}</h1>
         <p class="detail-location">{detailCopy.location}</p>
