@@ -250,7 +250,7 @@ h1.display-hero {
   margin: 0;
   text-wrap: balance;
 }
-h2.display-section {
+.display-section {
   font: 600 clamp(28px, 4vw, 52px)/1.05 var(--font-sans);
   letter-spacing: -0.035em;
   color: var(--color-ink);
