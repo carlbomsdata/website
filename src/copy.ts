@@ -481,33 +481,77 @@ export const serviceDetails: Record<string, ServiceDetail> = {
   "mes-erp-integration": {
     "title": "MES- och ERP-integration för tillverkningsindustrin",
     "description": "Koppla samman MES, ERP, maskiner och databaser. Carlboms Data i Lund utvecklar integrationer för tillverkningsföretag i Sverige.",
-    "lead": "Jag hjälper er att få produktionssystem och affärssystem att utbyta information utan manuell dubbelregistrering. Integrationen anpassas till de system och gränssnitt ni redan har.",
+    "lead": "Jag hjälper er att få produktionssystem och affärssystem att utbyta information utan manuell dubbelregistrering. Integrationen anpassas till de system och gränssnitt ni redan har. Jag bygger integrationerna mot MES- och ERP-systemens databaser, främst Microsoft SQL Server.",
     "deliverables": [
       "Kartlägga dataflöden, systemversioner och tillgängliga gränssnitt innan implementation.",
       "Läsa och överföra information via dokumenterade REST-API:er, SQL och ODBC när systemen stödjer det.",
+      "Hämta maskindata via OPC, Modbus eller MQTT när integrationen behöver uppgifter direkt från produktionen.",
       "Utveckla och testa automatiserade flöden för exempelvis orderdata, produktionsrapportering eller etikettunderlag.",
       "Planera felhantering, loggning och överlämning så att lösningen går att förvalta."
     ],
+    "sections": [
+      {
+        "title": "Integrationen byggs mot systemens databaser.",
+        "body": [
+          "Arbetet utgår från era data och inte från ett visst MES- eller ERP-system. Utöver Microsoft SQL Server arbetar jag med PostgreSQL, SQLite och InfluxDB.",
+          "Ett exempel är ett tillverkningsföretag med lagerverksamhet, där jag ersatte tre separata system för etikettutskrift med ett integrerat system som automatiskt hämtade rätt information för varje produkt. Det gav bättre spårbarhet och färre felmärkningar."
+        ]
+      },
+      {
+        "title": "Från styrsystemet till affärssystemet.",
+        "body": [
+          "Jag arbetar också med automation och PLC-programmering. Därför kan samma person ta hand om hela kedjan, från signalerna i styrsystemet till uppgifterna i affärssystemet. Ni har direktkontakt med den som analyserar, utvecklar och testar integrationen."
+        ]
+      },
+      {
+        "title": "Det här är bra att ta reda på före första mötet.",
+        "body": [
+          "Inför första mötet är det bra att veta vilka system som ska utbyta information och vilka versioner de har. Det hjälper också att veta vilka uppgifter som ska flöda, i vilken riktning och hur ofta, vilka databaser systemen använder och vem som ska förvalta integrationen. Inget av detta är ett krav, men svaren gör det lättare att bedöma vad integrationen kräver."
+        ]
+      }
+    ],
     "question": "Hur ansluts äldre system?",
-    "answer": "Det beror på vilka gränssnitt, databaser och versioner som finns. Jag börjar med att undersöka dessa innan jag föreslår en lösning.",
+    "answer": "Det beror på vilka gränssnitt, databaser och versioner som finns. Jag börjar med att undersöka dessa innan jag föreslår en lösning. Om systemet har en databas som går att nå, till exempel via ODBC, kan integrationen byggas mot den utan att systemet byts ut.",
     "cases": [
       "etikettutskrift-lager"
     ],
     "tools": ["opclogger"],
     "related": [
       "industriell-etikettutskrift",
-      "specialutvecklade-verktyg"
+      "specialutvecklade-verktyg",
+      "codesys-programmering"
     ]
   },
   "codesys-programmering": {
     "title": "CODESYS-programmering och felsökning av PLC",
-    "description": "PLC-programmering i CODESYS, Structured Text och CAN/J1939 för industrimaskiner. Carlboms Data, Lund.",
+    "description": "Jag arbetar med PLC-programmering i CODESYS, Structured Text och CAN/J1939 för industrimaskiner, på distans från Lund i hela Sverige. Boka rådgivning.",
     "lead": "Jag hjälper maskinbyggare och tillverkningsföretag med programmering, felsökning och förbättring av befintliga styrsystem. CODESYS, Structured Text och CAN-baserad kommunikation är tekniker jag arbetar med.",
     "deliverables": [
       "Utveckla och ändra PLC-program i befintliga automationsprojekt.",
       "Analysera kommunikationsproblem på CAN-buss och J1939 i mobila industrimaskiner.",
       "Undersöka styrlogik, signaler, fel och gränssnitt mot operatörssystem.",
       "Planera provning tillsammans med er, utifrån maskinens risker och förutsättningar."
+    ],
+    "sections": [
+      {
+        "title": "Versioner, styrenheter och protokoll.",
+        "body": [
+          "Jag arbetar i CODESYS 3.5 med servicepacken SP11, SP16 och SP18. Bland styrenheterna jag har arbetat med finns IFM ecomat CR711S, CR403S och CR413S.",
+          "Utöver CAN och J1939 arbetar jag med CANopen i maskinen och med OPC, Modbus och MQTT mot andra system."
+        ]
+      },
+      {
+        "title": "Ett exempel från tunga industrifordon.",
+        "body": [
+          "Åt en tillverkare av tunga industrifordon byggde jag ett webbaserat system för övervakning och loggning. Fordonen användes i gruvor och smältverk. Lösningen omfattade bland annat CODESYS, J1939 CAN, Node-RED och Grafana. Driftstatus, larm och styrning blev tillgängliga direkt i webbläsaren, oavsett var fordonet befann sig."
+        ]
+      },
+      {
+        "title": "Kan PLC-programmet kopplas till operatörsgränssnitt och databaser?",
+        "body": [
+          "Ja. Jag arbetar också med HMI, SCADA och databaser, så data från styrsystemet kan föras vidare till ett operatörsgränssnitt, till Microsoft SQL Server eller till InfluxDB. Det är så jag får IT och automation att fungera tillsammans."
+        ]
+      }
     ],
     "question": "Kan ni arbeta vidare med ett befintligt PLC-program?",
     "answer": "Ja, när projektfiler, rätt utvecklingsmiljö och åtkomst finns tillgängliga. Systemversion, hårdvara och säkerhetskrav behöver verifieras i varje uppdrag.",
@@ -517,12 +561,13 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     "tools": ["dbc-matrix-viewer", "pneumatic-calculator"],
     "related": [
       "scada-hmi",
-      "felsokning-optimering"
+      "felsokning-optimering",
+      "natverk-fjarratkomst"
     ]
   },
   "scada-hmi": {
     "title": "HMI, SCADA och industriell övervakning",
-    "description": "Utveckling och förbättring av operatörsgränssnitt, SCADA, webb-HMI och driftövervakning för industrin.",
+    "description": "Jag utvecklar och förbättrar operatörsgränssnitt, SCADA, webb-HMI och driftövervakning för tillverkningsindustrin. Boka rådgivning.",
     "lead": "Jag utvecklar operatörsgränssnitt och övervakning som gör driftstatus, larm och historik tillgängliga för rätt person. Det kan vara ett befintligt HMI eller en kompletterande webbaserad lösning.",
     "deliverables": [
       "Utveckla och förbättra operatörsgränssnitt.",
@@ -530,20 +575,41 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       "Skapa överblick över historiska mätvärden och händelser för felsökning.",
       "Utreda integration med befintliga styrsystem och val av visualiseringslösning."
     ],
+    "sections": [
+      {
+        "title": "Driftdata från maskin till databas.",
+        "body": [
+          "Data från styrsystemen hämtar jag via OPC, Modbus eller MQTT. Den kan lagras i Microsoft SQL Server, PostgreSQL, SQLite eller InfluxDB och visas i Grafana eller i operatörsgränssnittet. När maskindata ska vidare till produktions- och affärssystem blir det en MES/ERP-integration."
+        ]
+      },
+      {
+        "title": "Operatörsgränssnitt i webbläsaren.",
+        "body": [
+          "Åt en tillverkare av tunga industrifordon byggde jag ett webbaserat system för övervakning och loggning. Driftstatus, larm och styrning blev tillgängliga direkt i webbläsaren, oavsett var fordonet befann sig. Driftdata sparades för analys och uppföljning, så att problem kunde upptäckas tidigare och planeras innan de ledde till kostsamma produktionsstopp."
+        ]
+      },
+      {
+        "title": "Kan samma person göra både PLC-programmet och HMI:t?",
+        "body": [
+          "Ja. Jag programmerar också styrsystem i CODESYS. Taggar, larm och driftdata kan därför hänga ihop hela vägen från styrsystemet till operatörsgränssnittet och databasen, utan en överlämning mellan leverantörer."
+        ]
+      }
+    ],
     "question": "Vilka tekniker arbetar du med?",
-    "answer": "Bland annat WinCC, FUXA, webb-HMI, Grafana och Node-RED. Val av teknik utgår från er anläggning och befintliga system.",
+    "answer": "Bland annat Siemens WinCC 7.5 och WinCC 8, Citect 6, WideQuick i versionerna 6 till 14, FUXA, webb-HMI, Grafana och Node-RED. Val av teknik utgår från er anläggning och befintliga system.",
     "cases": [
       "overvakning-industrifordon"
     ],
     "tools": ["opclogger", "e-designer2citect", "dbf-editor"],
     "related": [
       "codesys-programmering",
-      "natverk-fjarratkomst"
+      "natverk-fjarratkomst",
+      "mes-erp-integration"
     ]
   },
   "specialutvecklade-verktyg": {
     "title": "Specialutvecklad programvara för tillverkningsindustrin",
-    "description": "Kundanpassade verktyg i C#/.NET, Python, JavaScript och SQL för produktion, lager och industriell IT.",
+    "description": "Jag utvecklar verktyg för produktion och lager när standardsystemen inte räcker, i C#/.NET, Python, JavaScript och SQL. Boka ett rådgivningssamtal.",
     "lead": "Jag utvecklar programvara när en standardlösning inte räcker eller när befintliga system behöver kompletteras. Det kan handla om att automatisera en manuell process, koppla ihop två system eller skapa ett verktyg för operatörer och tekniker.",
     "deliverables": [
       "Kartlägga problemet, användarnas arbetsflöde och vilka system verktyget måste samverka med.",
@@ -551,11 +617,22 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       "Testa mot överenskomna krav och dokumentera lösningen för överlämning.",
       "Förbättra befintlig kod när det är mer ändamålsenligt än att bygga nytt."
     ],
+    "sections": [
+      {
+        "title": "Verktyg och system jag har byggt.",
+        "body": [
+          "Hos en svensk kabeltillverkare hade ett egenutvecklat styrsystem i C#/.NET och WPF blivit så långsamt att det påverkade produktionen. Jag optimerade den befintliga koden i stället för att ersätta hela systemet, och det sparade kunden flera timmar varje dag.",
+          "Hos ett tillverkningsföretag med lagerverksamhet ersatte jag tre separata system för etikettutskrift med ett integrerat system. Användarna fick också ett verktyg för att själva skapa och ändra etikettmallar.",
+          "För en tillverkare av tunga industrifordon byggde jag ett webbaserat system för övervakning och loggning. Driftstatus, larm och styrning blev tillgängliga direkt i webbläsaren."
+        ]
+      }
+    ],
     "question": "Måste vi byta ut våra befintliga system?",
     "answer": "Nej, inte nödvändigtvis. Jag undersöker om det går att komplettera dem med ett avgränsat verktyg eller en integration.",
     "cases": [
       "optimering-styrsystem",
-      "etikettutskrift-lager"
+      "etikettutskrift-lager",
+      "overvakning-industrifordon"
     ],
     "tools": ["winquick", "glass-kiosk"],
     "related": [
@@ -565,27 +642,50 @@ export const serviceDetails: Record<string, ServiceDetail> = {
   },
   "natverk-fjarratkomst": {
     "title": "Säker fjärråtkomst till industrimaskiner",
-    "description": "Fjärråtkomst, WireGuard VPN och industriell nätverksintegration för service av maskiner och produktionssystem.",
+    "description": "Felsök maskiner på distans i stället för att resa. Jag bygger säker fjärråtkomst med WireGuard VPN, utan direkt exponering mot internet. Boka rådgivning.",
     "lead": "Jag hjälper industriföretag att skapa kontrollerad fjärråtkomst till maskiner och anläggningar. Målet är att tekniker ska kunna felsöka utan onödiga resor, med en lösning anpassad till nätverket och verksamhetens säkerhetskrav.",
     "deliverables": [
       "Kartlägga befintliga nätverk, användare och åtkomstbehov.",
       "Utforma VPN-baserad fjärråtkomst med exempelvis WireGuard och lämplig nätverkssegmentering.",
+      "Konfigurera Teltonika-enheter när de ingår i lösningen.",
       "Verifiera kommunikation till den utrustning som tekniker behöver nå.",
       "Dokumentera anslutning och förvaltning samt testa åtkomst tillsammans med er."
     ],
+    "sections": [
+      {
+        "title": "Vilken teknik används?",
+        "body": [
+          "Utöver WireGuard arbetar jag med NetBird och SoftEther för VPN. För åtkomst till enskilda system används också SSH. Jag säljer ingen hårdvara."
+        ]
+      },
+      {
+        "title": "Närhet på distans för snabbare felsökning.",
+        "body": [
+          "När ett fel uppstod behövde en tekniker resa till anläggningen för att felsöka på plats. Jag satte upp en säker fjärranslutning med WireGuard och VLAN som gav teknikerna tillgång till utrustningen direkt från kontoret. En felsökning som tidigare krävde en hel resdag kunde genomföras på cirka 15 minuter. Resultatet gäller det aktuella kundfallet, inte en generell tidsbesparing."
+        ]
+      },
+      {
+        "title": "Kan samma person bygga åtkomsten och felsöka maskinen?",
+        "body": [
+          "Ja. Jag arbetar med både nätverk och automation, så samma person kan bygga åtkomsten och felsöka styrsystemet i andra änden."
+        ]
+      }
+    ],
     "question": "Behöver maskinen exponeras direkt mot internet?",
-    "answer": "Nej, utgångspunkten är att undvika direkt exponering och i stället använda kontrollerad åtkomst. Den slutliga lösningen måste bedömas mot nätverks- och säkerhetskraven.",
+    "answer": "Nej, utgångspunkten är att undvika direkt exponering och i stället använda kontrollerad åtkomst. Teknikerna ansluter via VPN, och VLAN begränsar vilka delar av nätverket anslutningen når. Den slutliga lösningen måste bedömas mot nätverks- och säkerhetskraven.",
     "cases": [
-      "saker-fjarratkomst"
+      "saker-fjarratkomst",
+      "overvakning-industrifordon"
     ],
     "related": [
       "scada-hmi",
-      "felsokning-optimering"
+      "felsokning-optimering",
+      "modernisering-industrisystem"
     ]
   },
   "felsokning-optimering": {
     "title": "Felsökning och optimering av industriella IT- och styrsystem",
-    "description": "Grundorsaksanalys, kodgranskning och prestandafelsökning av industriella system, programvara och kommunikation.",
+    "description": "Jag gör grundorsaksanalys, kodgranskning och prestandafelsökning av industriella system, programvara och kommunikation. Boka rådgivning.",
     "lead": "När flera system samverkar är det inte alltid tydligt var ett fel uppstår. Jag hjälper till att undersöka hela kedjan, från kommunikation och databaser till applikationer och styrsystem.",
     "deliverables": [
       "Kartlägga felbild, beroenden och när problemet uppstår.",
@@ -593,26 +693,68 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       "Avgränsa grundorsaken och föreslå riktade åtgärder.",
       "Verifiera åtgärden i en lämplig testmiljö eller tillsammans med er."
     ],
+    "sections": [
+      {
+        "title": "Var felet kan sitta.",
+        "body": [
+          "Felet kan sitta i ett styrprogram i CODESYS eller i kommunikationen över CAN, J1939, OPC, Modbus eller MQTT. Det kan också sitta i en databas som Microsoft SQL Server, i en applikation skriven i .NET, Python eller JavaScript, eller i nätverket mellan systemen."
+        ]
+      },
+      {
+        "title": "Kan samma person felsöka både IT-systemen och automationen?",
+        "body": [
+          "Ja. Jag arbetar med både IT och automation, så felsökningen behöver inte lämnas över mellan leverantörer. Ni har direktkontakt med den som analyserar felet och föreslår åtgärden."
+        ]
+      },
+      {
+        "title": "Närhet på distans för snabbare felsökning.",
+        "body": [
+          "Hos ett industriföretag med geografiskt spridda anläggningar behövde en tekniker tidigare resa till anläggningen för att felsöka på plats. Jag satte upp en säker fjärranslutning som gav teknikerna tillgång till utrustningen direkt från kontoret. En felsökning som tidigare krävde en hel resdag kunde genomföras på cirka 15 minuter. Resultatet gäller det kundfallet, inte en generell tidsbesparing."
+        ]
+      },
+      {
+        "title": "Det här är bra att ha till hands.",
+        "body": [
+          "Inför första mötet underlättar det om ni kan beskriva vad som händer, när felet uppstår och vilka system som är inblandade, med versioner om de är kända. Loggar, larmhistorik och felmeddelanden är värdefulla, liksom uppgift om vilken åtkomst som finns till systemen. Om felet kan sitta i en applikation eller ett styrprogram behövs källkoden eller projektfilerna."
+        ]
+      }
+    ],
     "question": "Måste ett långsamt system ersättas?",
-    "answer": "Inte alltid. Det kan räcka att optimera befintlig kod eller åtgärda en flaskhals. Först behöver vi fastställa vad som orsakar problemet.",
+    "answer": "Inte alltid. Det kan räcka att optimera befintlig kod eller åtgärda en flaskhals. Först behöver vi fastställa vad som orsakar problemet. Hos en svensk kabeltillverkare optimerade jag koden i ett egenutvecklat styrsystem i stället för att ersätta det, vilket sparade kunden flera timmar varje dag.",
     "cases": [
       "optimering-styrsystem",
-      "virtualisering-visionsystem"
+      "virtualisering-visionsystem",
+      "saker-fjarratkomst"
     ],
     "related": [
       "modernisering-industrisystem",
-      "codesys-programmering"
+      "codesys-programmering",
+      "natverk-fjarratkomst"
     ]
   },
   "modernisering-industrisystem": {
     "title": "Virtualisering av äldre industridatorer och Windows XP",
-    "description": "Modernisera äldre industrisystem och undersök möjligheten att virtualisera Windows XP Embedded på ny hårdvara.",
-    "lead": "När en äldre industridator går sönder kan det vara svårt eller dyrt att ersätta hela systemet. Jag undersöker om befintlig programvara kan bevaras genom virtualisering, migrering eller riktade förbättringar.",
+    "description": "Har en industridator med Windows XP Embedded gått sönder? Jag undersöker om miljön kan virtualiseras och köras vidare på ny hårdvara. Boka rådgivning.",
+    "lead": "När en äldre industridator går sönder kan det vara svårt eller dyrt att ersätta hela systemet. Jag undersöker om befintlig programvara kan bevaras genom virtualisering, migrering eller riktade förbättringar. Det kan till exempel gälla en miljö med Windows XP eller Windows XP Embedded, som då körs vidare som virtuell maskin i Hyper-V eller VMware.",
     "deliverables": [
       "Inventera operativsystem, diskar, licenser, drivrutiner och beroenden till fysisk utrustning.",
       "Bedöma om en befintlig fysisk miljö kan återskapas som virtuell maskin.",
       "Kontrollera nätverks- och seriekommunikation, gränssnitt och funktion före övergång.",
       "Planera säkerhetskopiering, återställning och isolering av operativsystem som saknar säkerhetsstöd."
+    ],
+    "sections": [
+      {
+        "title": "Ett system utan säkerhetsstöd behöver skyddas.",
+        "body": [
+          "Windows XP och Windows XP Embedded saknar säkerhetsstöd, även när de körs som virtuell maskin. Virtualiseringen löser alltså problemet med hårdvaran men inte med säkerheten. Om systemet behöver nås på distans bör det ske genom kontrollerad fjärråtkomst, inte genom att det exponeras direkt mot internet."
+        ]
+      },
+      {
+        "title": "Ett äldre visionsystem i fortsatt drift.",
+        "body": [
+          "Ett äldre visionsystem stod stilla efter att industridatorns moderkort gått sönder, och reservdelar gick inte längre att få tag på. Jag återskapade den befintliga miljön med Windows XP Embedded som en virtuell maskin i VMware Workstation och flyttade den till ny hårdvara. Systemet omfattade bland annat GigE Vision, WAGO PLC och seriell kommunikation. Visionsystemet är åter i drift utan att kunden behövde ersätta den befintliga applikationen eller automationsutrustningen."
+        ]
+      }
     ],
     "question": "Går det alltid att virtualisera en industridator?",
     "answer": "Nej. Tidkritiska funktioner, specialkort, licenser, drivrutiner och externa gränssnitt kan begränsa möjligheten. Därför behöver varje system undersökas och provas.",
@@ -623,16 +765,17 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     "tools": ["vhdx2vmdk", "mjolnirvss"],
     "related": [
       "felsokning-optimering",
-      "specialutvecklade-verktyg"
+      "specialutvecklade-verktyg",
+      "natverk-fjarratkomst"
     ]
   },
   "industriell-etikettutskrift": {
     "title": "Automatiserad etikettutskrift i produktion och lager",
     "product": {
       "name": "Rowmantic Print",
-      "body": "Rowmantic Print är mitt egenutvecklade system för etikettutskrift i produktion. Det omfattar en etikettdesigner, en utskriftstjänst och ett administrationsverktyg."
+      "body": "Rowmantic Print är mitt egenutvecklade system för etikettutskrift i produktion. Det omfattar en etikettdesigner, en utskriftstjänst och ett administrationsverktyg. Systemet utvecklades ursprungligen för en större svensk industriverksamhet och används dagligen för automatiserade utskrifter av kund- och produktspecifika etiketter. Över 1 000 000 etikettutskrifter har gjorts med Rowmantic Print under ett år."
     },
-    "description": "Integrera etikettutskrift med affärssystem, produktionssystem och databaser. Utveckling och anpassning för industrin.",
+    "description": "Rätt etikett på rätt produkt, direkt ur era system. Jag automatiserar etikettutskrift i produktion och lager. Boka rådgivning eller en demonstration.",
     "lead": "Jag hjälper tillverkningsföretag att automatisera etikettutskrift så att rätt information hämtas och rätt etikett skrivs ut för varje produkt. Lösningen anpassas till befintliga dataflöden, etikettmallar och skrivare.",
     "deliverables": [
       "Kartlägga vilka system som tillhandahåller produkt- och orderinformation.",
@@ -640,8 +783,29 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       "Utveckla etikettmallar och verktyg för att hantera dem.",
       "Testa att utskriften innehåller rätt uppgifter i de situationer som förekommer i produktion och lager."
     ],
+    "sections": [
+      {
+        "title": "Så kopplas utskriften till era system.",
+        "body": [
+          "Ert system beställer en utskrift genom att ange mall, skrivare, antal kopior och etikettens data i JSON-format. Beställningen skickas antingen direkt till Rowmantic Prints utskriftstjänst över HTTP eller som en rad i en SQL-tabell som tjänsten läser.",
+          "Med HTTP behövs varken SQL Server, ODBC-drivrutin eller databasinloggning. Tabellen passar när ni redan har en databas som vet när en etikett ska skrivas ut, och era data stannar hos er."
+        ]
+      },
+      {
+        "title": "Etiketterna ändras i mallen, inte i affärssystemet.",
+        "body": [
+          "I Rowmantic Print ligger etiketternas utformning i fristående mallar med fasta och dynamiska fält, till exempel produktinformation, batchnummer, datum, streckkoder, QR-koder och logotyper. En textrad kan läggas till, ett fält kan tas bort och en ny kundspecifik etikett kan skapas utan att det anslutna systemet behöver ändras."
+        ]
+      },
+      {
+        "title": "Utskrifterna körs och loggas i er egen miljö.",
+        "body": [
+          "Rowmantic Prints utskriftstjänst körs som en Windows-tjänst i er egen miljö, utan molntjänst. En installation kan betjäna många skrivare, och varje utskriftsjobb anger vilken skrivare som ska användas. Varje utskrift sparas med tidpunkt, mall och data, och sparade PDF:er kan öppnas i efterhand för uppföljning och felsökning."
+        ]
+      }
+    ],
     "question": "Kan vi automatisera utskrifter från befintligt affärssystem?",
-    "answer": "Ja, om nödvändig information kan nås på ett lämpligt sätt. Jag undersöker era gränssnitt, mallar, skrivare och krav innan en lösning föreslås.",
+    "answer": "Ja, om nödvändig information kan nås på ett lämpligt sätt. Jag undersöker era gränssnitt, mallar, skrivare och krav innan en lösning föreslås. Jag levererar programvaran och integrationen, men inga etikettskrivare eller etikettmaterial.",
     "cases": [
       "etikettutskrift-lager"
     ],

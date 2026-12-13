@@ -159,7 +159,10 @@ export const programs: Tool[] = [
   },
   {
     name: 'Glass Kiosk',
-    short: 'Kioskwebbläsare som låser en Windows-dator till en enda webbsida, med autostart, dold verktygsrad och lösenordsskydd.',
+    short:
+      'Kioskwebbläsare som låser en Windows-dator till en enda webbsida, med autostart, dold ' +
+      'verktygsrad och lösenordsskydd. Den passar en skärm i produktionen som bara ska visa en ' +
+      'webbaserad vy, till exempel för operatörer.',
     publicUrl: 'https://github.com/carlbomsdata/Glass-Kiosk-Desktop',
     href: `${DL}/glass-kiosk/GlassKiosk.zip`,
     body:
