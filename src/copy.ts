@@ -135,7 +135,7 @@ const sv: Copy = {
   home: '/',
 
   meta: {
-    title: 'Carlboms Data AB – Systemintegration och industriell IT/OT i Lund',
+    title: 'Carlboms Data AB | Systemintegration och industriell IT/OT i Lund',
     description:
       'Jag hjälper tillverkningsföretag med MES/ERP-integration, systemintegration och ' +
       'specialutvecklade verktyg som får IT och automation att fungera tillsammans. Baserat i Lund, uppdrag i hela Sverige.',
@@ -224,7 +224,7 @@ const sv: Copy = {
         slug: 'felsokning-optimering',
         title: 'Felsökning & optimering',
         body: 'Jag hittar grundorsaken till problemen — även när flera system är inblandade.',
-        chips: ['Root-cause-analys', 'Prestanda', 'Kodgranskning', 'Akut support'],
+        chips: ['Root-cause-analys', 'Prestanda', 'Kodgranskning', 'Logganalys'],
       },
       {
         icon: 'monitor',
@@ -255,12 +255,13 @@ const sv: Copy = {
       {
         title: 'En kontakt genom hela uppdraget',
         body:
-          'Ni har direktkontakt med den som analyserar, utvecklar, testar och driftsätter ' +
-          'lösningen.',
+          'Ni har direktkontakt med den som analyserar, utvecklar och testar lösningen.',
       },
       {
-        title: 'Ni äger lösningen',
-        body: 'Inga onödiga plattformar eller svarta lådor — ingen leverantörsinlåsning.',
+        title: 'Ingen leverantörsinlåsning',
+        body:
+          'Inga onödiga plattformar eller svarta lådor. När jag utvecklar något specifikt för ' +
+          'er äger ni normalt källkoden.',
       },
     ],
   },
@@ -367,7 +368,7 @@ const sv: Copy = {
       'Jag heter Tobias och började min yrkesbana som IT-tekniker inom tillverkningsindustrin. ' +
         'Med tiden lärde jag mig programmering och gick vidare till att arbeta med automation ' +
         'och mjukvaruutveckling.',
-      'I dag driver jag eget företag och hjälper industriföretag med programutveckling och ' +
+      'I dag driver jag eget företag och hjälper industriföretag med mjukvaruutveckling och ' +
         'systemintegration. Det kan handla om att koppla samman maskiner och affärssystem, ta ' +
         'bort manuella arbetsmoment eller utveckla verktyg som inte går att köpa färdiga.',
       'Jag är glad att jag hann bygga upp erfarenhet inom både IT och programmering innan ' +
@@ -385,7 +386,7 @@ const sv: Copy = {
     id: 'kontakt',
     heading: 'Kontakt',
     lead:
-      'Hör av er så pratar vi om hur jag kan få era system att samarbeta bättre. Carlboms ' +
+      'Hör av er för ett rådgivningssamtal om hur jag kan få era system att samarbeta bättre. Carlboms ' +
       'Data är baserat i Lund och arbetar med kunder i hela Sverige.',
     rows: [
       { icon: 'mail', label: 'E-post', value: EMAIL, href: `mailto:${EMAIL}` },
@@ -503,9 +504,9 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       "Utveckla och ändra PLC-program i befintliga automationsprojekt.",
       "Analysera kommunikationsproblem på CAN-buss och J1939 i mobila industrimaskiner.",
       "Undersöka styrlogik, signaler, fel och gränssnitt mot operatörssystem.",
-      "Planera provning och driftsättning tillsammans med er, utifrån maskinens risker och förutsättningar."
+      "Planera provning tillsammans med er, utifrån maskinens risker och förutsättningar."
     ],
-    "question": "Kan ni arbeta vidare med ett befintligt PLC-program?",
+    "question": "Kan du arbeta vidare med ett befintligt PLC-program?",
     "answer": "Ja, när projektfiler, rätt utvecklingsmiljö och åtkomst finns tillgängliga. Systemversion, hårdvara och säkerhetskrav behöver verifieras i varje uppdrag.",
     "cases": [
       "overvakning-industrifordon"
@@ -567,7 +568,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       "Kartlägga befintliga nätverk, användare och åtkomstbehov.",
       "Utforma VPN-baserad fjärråtkomst med exempelvis WireGuard och lämplig nätverkssegmentering.",
       "Verifiera kommunikation till den utrustning som tekniker behöver nå.",
-      "Dokumentera anslutning och förvaltning samt testa åtkomst tillsammans med kunden."
+      "Dokumentera anslutning och förvaltning samt testa åtkomst tillsammans med er."
     ],
     "question": "Behöver maskinen exponeras direkt mot internet?",
     "answer": "Nej, utgångspunkten är att undvika direkt exponering och i stället använda kontrollerad åtkomst. Den slutliga lösningen måste bedömas mot nätverks- och säkerhetskraven.",
@@ -587,10 +588,10 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       "Kartlägga felbild, beroenden och när problemet uppstår.",
       "Analysera loggar, kod, kommunikation och prestanda.",
       "Avgränsa grundorsaken och föreslå riktade åtgärder.",
-      "Verifiera åtgärden i en lämplig testmiljö eller tillsammans med kunden."
+      "Verifiera åtgärden i en lämplig testmiljö eller tillsammans med er."
     ],
     "question": "Måste ett långsamt system ersättas?",
-    "answer": "Inte alltid. Det kan räcka att optimera befintlig kod eller åtgärda en flaskhals. Först behöver vi fastställa vad som orsakar problemet.",
+    "answer": "Inte alltid. Det kan räcka att optimera befintlig kod eller åtgärda en flaskhals. Först behöver jag ta reda på vad som orsakar problemet.",
     "cases": [
       "optimering-styrsystem",
       "virtualisering-visionsystem"
@@ -706,17 +707,26 @@ export const detailCopy = {
   cases: 'Referenser',
   serviceLink: 'Läs mer om',
   caseLink: 'Läs kundcaset:',
-  deliverables: 'Det här kan jag hjälpa er med',
+  deliverables: 'Det här kan jag hjälpa er med.',
   relatedCases: 'Exempel på genomförda projekt',
   relatedServices: 'Relaterade tjänster',
   contact: 'Berätta om er utmaning',
   location: 'Carlboms Data AB · Lund · Uppdrag i hela Sverige',
   tools: 'Egna verktyg',
-  toolLicensed: 'licensierat verktyg, demo på begäran',
-  engagementTitle: 'Så går ett uppdrag till',
+  // One sentence under the tool list, naming the licensed ones, so the offer is not
+  // repeated on every line. Own products are offered as a demonstration; consulting
+  // is offered as rådgivning.
+  toolLicensed: (names: string[]) =>
+    names.length === 1
+      ? `${names[0]} är en licensierad produkt som jag kan visa i en demonstration.`
+      : `${new Intl.ListFormat('sv', { type: 'conjunction' }).format(names)} är licensierade ` +
+        'produkter som jag kan visa i en demonstration.',
+  engagementTitle: 'Så går ett uppdrag till.',
   engagementBody:
-    'Vi börjar med ett förutsättningslöst möte där vi går igenom era behov och förutsättningar. ' +
-    'Uppdraget kan sedan genomföras till fast pris eller på löpande räkning. Jag är ' +
-    'leverantörsoberoende – inga återförsäljaravtal eller leverantörsbindningar – och ni äger ' +
-    'lösningen. Akuta insatser kan ordnas inom ramen för ett avtal.',
+    'Ett uppdrag börjar med ett förutsättningslöst rådgivningsmöte där jag går igenom era behov ' +
+    'och förutsättningar tillsammans med er. Uppdraget kan sedan genomföras till fast pris eller ' +
+    'på löpande räkning. Jag är leverantörsoberoende och har inga återförsäljaravtal eller ' +
+    'leverantörsbindningar. När jag utvecklar något specifikt för er äger ni normalt källkoden. ' +
+    'Mina egna produkter och programvara från andra leverantörer följer sina respektive licenser. ' +
+    'Akuta insatser kan ordnas inom ramen för ett avtal.',
 };
