@@ -135,7 +135,7 @@ const sv: Copy = {
   home: '/',
 
   meta: {
-    title: 'Carlboms Data AB | Systemintegration och industriell IT/OT i Lund',
+    title: 'Carlboms Data AB – Systemintegration och industriell IT/OT i Lund',
     description:
       'Jag hjälper tillverkningsföretag med MES/ERP-integration, systemintegration och ' +
       'specialutvecklade verktyg som får IT och automation att fungera tillsammans. Baserat i Lund, uppdrag i hela Sverige.',
@@ -386,7 +386,7 @@ const sv: Copy = {
     id: 'kontakt',
     heading: 'Kontakt',
     lead:
-      'Hör av er för ett rådgivningssamtal om hur jag kan få era system att samarbeta bättre. Carlboms ' +
+      'Hör av er så pratar vi om hur jag kan få era system att samarbeta bättre. Carlboms ' +
       'Data är baserat i Lund och arbetar med kunder i hela Sverige.',
     rows: [
       { icon: 'mail', label: 'E-post', value: EMAIL, href: `mailto:${EMAIL}` },
@@ -506,7 +506,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       "Undersöka styrlogik, signaler, fel och gränssnitt mot operatörssystem.",
       "Planera provning tillsammans med er, utifrån maskinens risker och förutsättningar."
     ],
-    "question": "Kan du arbeta vidare med ett befintligt PLC-program?",
+    "question": "Kan ni arbeta vidare med ett befintligt PLC-program?",
     "answer": "Ja, när projektfiler, rätt utvecklingsmiljö och åtkomst finns tillgängliga. Systemversion, hårdvara och säkerhetskrav behöver verifieras i varje uppdrag.",
     "cases": [
       "overvakning-industrifordon"
@@ -591,7 +591,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       "Verifiera åtgärden i en lämplig testmiljö eller tillsammans med er."
     ],
     "question": "Måste ett långsamt system ersättas?",
-    "answer": "Inte alltid. Det kan räcka att optimera befintlig kod eller åtgärda en flaskhals. Först behöver jag ta reda på vad som orsakar problemet.",
+    "answer": "Inte alltid. Det kan räcka att optimera befintlig kod eller åtgärda en flaskhals. Först behöver vi fastställa vad som orsakar problemet.",
     "cases": [
       "optimering-styrsystem",
       "virtualisering-visionsystem"
@@ -723,10 +723,10 @@ export const detailCopy = {
         'produkter som jag kan visa i en demonstration.',
   engagementTitle: 'Så går ett uppdrag till.',
   engagementBody:
-    'Ett uppdrag börjar med ett förutsättningslöst rådgivningsmöte där jag går igenom era behov ' +
-    'och förutsättningar tillsammans med er. Uppdraget kan sedan genomföras till fast pris eller ' +
-    'på löpande räkning. Jag är leverantörsoberoende och har inga återförsäljaravtal eller ' +
-    'leverantörsbindningar. När jag utvecklar något specifikt för er äger ni normalt källkoden. ' +
+    'Vi börjar med ett förutsättningslöst möte där vi går igenom era behov och förutsättningar. ' +
+    'Uppdraget kan sedan genomföras till fast pris eller på löpande räkning. Jag är ' +
+    'leverantörsoberoende och har inga återförsäljaravtal eller leverantörsbindningar. När jag ' +
+    'utvecklar något specifikt för er äger ni normalt källkoden. ' +
     'Mina egna produkter och programvara från andra leverantörer följer sina respektive licenser. ' +
     'Akuta insatser kan ordnas inom ramen för ett avtal.',
 };
