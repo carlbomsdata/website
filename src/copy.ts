@@ -619,7 +619,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
     "sections": [
       {
-        "title": "Verktyg och system jag har byggt.",
+        "title": "Exempel på utveckling och optimering.",
         "body": [
           "Hos en svensk kabeltillverkare hade ett egenutvecklat styrsystem i C#/.NET och WPF blivit så långsamt att det påverkade produktionen. Jag optimerade den befintliga koden i stället för att ersätta hela systemet, och det sparade kunden flera timmar varje dag.",
           "Hos ett tillverkningsföretag med lagerverksamhet ersatte jag tre separata system för etikettutskrift med ett integrerat system. Användarna fick också ett verktyg för att själva skapa och ändra etikettmallar.",
@@ -672,7 +672,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       }
     ],
     "question": "Behöver maskinen exponeras direkt mot internet?",
-    "answer": "Nej, utgångspunkten är att undvika direkt exponering och i stället använda kontrollerad åtkomst. Teknikerna ansluter via VPN, och VLAN begränsar vilka delar av nätverket anslutningen når. Den slutliga lösningen måste bedömas mot nätverks- och säkerhetskraven.",
+    "answer": "Nej, utgångspunkten är att undvika direkt exponering och i stället använda kontrollerad åtkomst. Teknikerna ansluter via VPN. Åtkomsten kan begränsas genom nätverkssegmentering och brandväggsregler. Den slutliga lösningen måste bedömas mot nätverks- och säkerhetskraven.",
     "cases": [
       "saker-fjarratkomst",
       "overvakning-industrifordon"
