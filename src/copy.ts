@@ -554,7 +554,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         ]
       }
     ],
-    "question": "Kan ni arbeta vidare med ett befintligt PLC-program?",
+    "question": "Kan du arbeta vidare med ett befintligt PLC-program?",
     "answer": "Ja, när projektfiler, rätt utvecklingsmiljö och åtkomst finns tillgängliga. Systemversion, hårdvara och säkerhetskrav behöver verifieras i varje uppdrag.",
     "cases": [
       "overvakning-industrifordon"
