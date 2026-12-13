@@ -10,6 +10,8 @@ export function getStaticPaths() {
 }
 const { service } = Astro.props;
 const detail = serviceDetails[service.slug];
+const tools = (detail.tools ?? []).map(key => toolByKey[key]);
+const licensedNames = tools.filter(tool => tool.licensed).map(tool => tool.name);
 ---
 <DetailLayout title={detail.title} description={detail.description} section="services" structuredData={serviceSchema(service.slug)}>
   <p class="lead detail-lead">{detail.lead}</p>
@@ -22,9 +24,10 @@ const detail = serviceDetails[service.slug];
   {detail.tools && (
     <section class="detail-section">
       <h2>{detailCopy.tools}</h2>
-      <ul class="detail-list">{detail.tools.map(key => toolByKey[key]).map(tool => (
-        <li>{tool.publicUrl ? <a href={tool.publicUrl}>{tool.name}</a> : <strong>{tool.name}</strong>}: {tool.short}{tool.licensed && ` (${detailCopy.toolLicensed})`}</li>
+      <ul class="detail-list">{tools.map(tool => (
+        <li>{tool.publicUrl ? <a href={tool.publicUrl}>{tool.name}</a> : <strong>{tool.name}</strong>}: {tool.short}</li>
       ))}</ul>
+      {licensedNames.length > 0 && <p>{detailCopy.toolLicensed(licensedNames)}</p>}
     </section>
   )}
   <section class="detail-section">

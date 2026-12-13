@@ -112,7 +112,7 @@ export const programs: Tool[] = [
       'kör och skriver tillbaka den på en ny disk när den gamla har gett upp. En ' +
       'enda exe-fil: ingen agent, ingen drivrutin och ingen tjänst installeras, ' +
       'och katalogen går att radera utan spår. Öppen källkod. Tidig alfa — prova ' +
-      'återställningen i din egen miljö innan du förlitar dig på den.',
+      'återställningen i er egen miljö innan ni förlitar er på den.',
     shots: [
       '/verktyg/shots/mjolnirvss/1.png',
       '/verktyg/shots/mjolnirvss/2.png',
@@ -217,7 +217,7 @@ export const licensed: Tool[] = [
   {
     name: 'pdf2png',
     body:
-      'Konverterar PDF-sidor till PNG-bilder, en bild per sida — för när du ' +
+      'Konverterar PDF-sidor till PNG-bilder, en bild per sida — för när ni ' +
       'snabbt behöver sidorna som bild i stället för PDF.',
   },
   {

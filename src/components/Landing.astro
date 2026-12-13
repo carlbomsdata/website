@@ -18,6 +18,11 @@ export interface Props {
 
 const { t } = Astro.props;
 
+// "Läs mer om automation & PLC": only the first word loses its capital, and only
+// when it is an ordinary word. Acronyms such as MES/ERP and HMI keep their case.
+const inSentence = (title: string) =>
+  /^\p{Lu}\p{Ll}/u.test(title) ? title[0].toLocaleLowerCase('sv-SE') + title.slice(1) : title;
+
 // Line art, drawn at 24×24 on a single path so an icon is one string. Keyed by
 // the name the copy object uses.
 const icons: Record<string, string> = {
@@ -98,7 +103,7 @@ const icons: Record<string, string> = {
             </div>
             <h3 class="display-card">{service.title}</h3>
             <p class="service-body">{service.body}</p>
-            <p><a class="detail-link" href={url(`/tjanster/${service.slug}/`)} >{detailCopy.serviceLink} {service.title.toLocaleLowerCase('sv-SE')} →</a></p>
+            <p><a class="detail-link" href={url(`/tjanster/${service.slug}/`)} >{detailCopy.serviceLink} {inSentence(service.title)} →</a></p>
             <div class="service-chips">
               {service.chips.map((chip) => (
                 <span class="chip">{chip}</span>
