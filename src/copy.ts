@@ -494,7 +494,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       {
         "title": "Integrationen byggs mot systemens databaser.",
         "body": [
-          "Arbetet utgår från era data och inte från ett visst MES- eller ERP-system. Utöver Microsoft SQL Server arbetar jag med PostgreSQL, SQLite och InfluxDB.",
+          "Arbetet utgår från er data och inte från ett visst MES- eller ERP-system. Utöver Microsoft SQL Server arbetar jag med PostgreSQL, SQLite och InfluxDB.",
           "Ett exempel är ett tillverkningsföretag med lagerverksamhet, där jag ersatte tre separata system för etikettutskrift med ett integrerat system som automatiskt hämtade rätt information för varje produkt. Det gav bättre spårbarhet och färre felmärkningar."
         ]
       },
@@ -789,7 +789,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         "title": "Så kopplas utskriften till era system.",
         "body": [
           "Ert system beställer en utskrift genom att ange mall, skrivare, antal kopior och etikettens data i JSON-format. Beställningen skickas antingen direkt till Rowmantic Prints utskriftstjänst över HTTP eller som en rad i en SQL-tabell som tjänsten läser.",
-          "Med HTTP behövs varken SQL Server, ODBC-drivrutin eller databasinloggning. Tabellen passar när ni redan har en databas som vet när en etikett ska skrivas ut, och era data stannar hos er."
+          "Med HTTP behövs varken SQL Server, ODBC-drivrutin eller databasinloggning. Tabellen passar när ni redan har en databas som vet när en etikett ska skrivas ut, och er data stannar hos er."
         ]
       },
       {
