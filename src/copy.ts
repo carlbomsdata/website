@@ -463,6 +463,9 @@ export interface ServiceDetail {
   cases: string[];
   related: string[];
   product?: { name: string; body: string };
+  /** Further sections, each an H2 with one or more paragraphs, shown after the deliverables
+   * and the product section. */
+  sections?: { title: string; body: string[] }[];
   /** Own tools shown as evidence, by key in src/tools.ts. */
   tools?: string[];
 }
