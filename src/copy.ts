@@ -654,7 +654,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
 export const caseDetails: Record<string, CaseDetail> = {
   "overvakning-industrifordon": {
     "title": "Webbaserad övervakning och loggning av tunga industrifordon",
-    "description": "Kundcase: övervakning av industrifordon med J1939 CAN, CODESYS, Node-RED, webb-HMI och Grafana.",
+    "description": "Kundcase: övervakning av industrifordon med J1939 CAN, CODESYS, Node-RED, webb-HMI och Grafana. Problem kunde planeras innan de stoppade produktionen.",
     "context": "Projektet visar hur data från mobila industrimaskiner kan göras tillgänglig i ett webbaserat gränssnitt utan att tekniker behöver vara vid fordonet. Historik är särskilt värdefull när ett intermittent problem inte går att återskapa på begäran.",
     "services": [
       "codesys-programmering",
@@ -664,7 +664,7 @@ export const caseDetails: Record<string, CaseDetail> = {
   },
   "virtualisering-visionsystem": {
     "title": "Virtualisering av ett äldre visionsystem med Windows XP Embedded",
-    "description": "Kundcase: återställning av ett visionsystem på ny hårdvara genom virtualisering av en äldre Windows XP Embedded-miljö.",
+    "description": "Kundcase: återställning av ett visionsystem på ny hårdvara genom virtualisering av en äldre Windows XP Embedded-miljö när moderkortet gått sönder.",
     "context": "En ny dator löser inte automatiskt problemet när applikationen och kringutrustningen bygger på en äldre systemmiljö. I det här projektet bevarades den befintliga miljön. Teknikerna i systemet omfattade bland annat GigE Vision, WAGO PLC och seriell kommunikation.",
     "services": [
       "modernisering-industrisystem",
@@ -673,7 +673,7 @@ export const caseDetails: Record<string, CaseDetail> = {
   },
   "saker-fjarratkomst": {
     "title": "Säker fjärråtkomst för felsökning av industrianläggningar",
-    "description": "Kundcase: kontrollerad fjärråtkomst med WireGuard och VLAN som minskade behovet av resor vid felsökning.",
+    "description": "Kundcase: kontrollerad fjärråtkomst med WireGuard och VLAN som minskade behovet av resor vid felsökning. En resdag blev cirka 15 minuter i det här fallet.",
     "context": "Projektet visar värdet av att skapa fjärråtkomst till redan installerad utrustning. I stället för att börja varje felsökning med en resa kunde teknikerna komma åt utrustningen från kontoret. Resultatet nedan gäller det aktuella kundfallet, inte en generell tidsbesparing.",
     "services": [
       "natverk-fjarratkomst",
@@ -682,7 +682,7 @@ export const caseDetails: Record<string, CaseDetail> = {
   },
   "etikettutskrift-lager": {
     "title": "Integrerad och automatiserad etikettutskrift i tillverkning och lager",
-    "description": "Kundcase: tre separata utskriftssystem ersattes med ett integrerat flöde för etiketter och etikettmallar.",
+    "description": "Kundcase: tre separata utskriftssystem ersattes med ett integrerat flöde för etiketter och etikettmallar. Resultatet blev färre felmärkningar.",
     "context": "I det här fallet var utmaningen inte bara att skriva ut etiketter, utan att säkerställa att rätt produktinformation användes vid varje utskrift. Genom att samla utskriftsflödet och ge användarna möjlighet att ändra mallar kunde kunden förenkla etiketthanteringen.",
     "services": [
       "industriell-etikettutskrift",
@@ -692,7 +692,7 @@ export const caseDetails: Record<string, CaseDetail> = {
   },
   "optimering-styrsystem": {
     "title": "Optimering av ett äldre egenutvecklat styrsystem",
-    "description": "Kundcase: kodoptimering i ett befintligt C#/.NET- och WPF-baserat styrsystem hos en kabeltillverkare.",
+    "description": "Kundcase: kodoptimering i ett befintligt C#/.NET- och WPF-baserat styrsystem hos en kabeltillverkare. Det sparade kunden flera timmar varje dag.",
     "context": "Ett system som blivit långsamt behöver inte alltid ersättas. Här var det möjligt att arbeta vidare med den befintliga applikationen. Det gjorde att kunden kunde fortsätta använda systemet i stället för att börja om med ett nytt.",
     "services": [
       "felsokning-optimering",
