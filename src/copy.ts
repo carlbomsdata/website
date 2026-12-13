@@ -891,7 +891,8 @@ export const detailCopy = {
   engagementTitle: 'Så går ett uppdrag till.',
   engagementBody:
     'Vi börjar med ett förutsättningslöst möte där vi går igenom era behov och förutsättningar. ' +
-    'Uppdraget kan sedan genomföras till fast pris eller på löpande räkning. Jag är ' +
+    'Uppdraget kan sedan genomföras till fast pris eller på löpande räkning. Jag arbetar på ' +
+    'distans från Lund med kunder i hela Sverige. Jag är ' +
     'leverantörsoberoende och har inga återförsäljaravtal eller leverantörsbindningar. När jag ' +
     'utvecklar något specifikt för er äger ni normalt källkoden. ' +
     'Mina egna produkter och programvara från andra leverantörer följer sina respektive licenser. ' +
