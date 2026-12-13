@@ -135,10 +135,10 @@ const sv: Copy = {
   home: '/',
 
   meta: {
-    title: 'Carlboms Data AB – Systemintegration och industriell IT/OT i Lund',
+    title: 'Carlboms Data AB – Systemintegration, IT och automation',
     description:
-      'Jag hjälper tillverkningsföretag med MES/ERP-integration, systemintegration och ' +
-      'specialutvecklade verktyg som får IT och automation att fungera tillsammans. Baserat i Lund, uppdrag i hela Sverige.',
+      'Jag hjälper tillverkningsföretag i hela Sverige med MES/ERP-integration och ' +
+      'specialutvecklade verktyg som får IT och automation att fungera tillsammans.',
   },
 
   nav: {
@@ -249,7 +249,8 @@ const sv: Copy = {
       {
         title: 'Både IT och automation',
         body:
-          'Jag förstår hela kedjan och kan bygga lösningen mellan produktionen och ' +
+          'Jag får IT och automation att fungera tillsammans, eftersom jag arbetar i båda ' +
+          'världarna. Jag förstår hela kedjan och kan bygga lösningen mellan produktionen och ' +
           'affärssystemet.',
       },
       {
@@ -365,7 +366,7 @@ const sv: Copy = {
   about: {
     title: 'Om Carlboms Data',
     body: [
-      'Jag heter Tobias och började min yrkesbana som IT-tekniker inom tillverkningsindustrin. ' +
+      'Jag heter Tobias Carlbom och började min yrkesbana som IT-tekniker inom tillverkningsindustrin. ' +
         'Med tiden lärde jag mig programmering och gick vidare till att arbeta med automation ' +
         'och mjukvaruutveckling.',
       'I dag driver jag eget företag och hjälper industriföretag med mjukvaruutveckling och ' +
@@ -387,7 +388,7 @@ const sv: Copy = {
     heading: 'Kontakt',
     lead:
       'Hör av er så pratar vi om hur jag kan få era system att samarbeta bättre. Carlboms ' +
-      'Data är baserat i Lund och arbetar med kunder i hela Sverige.',
+      'Data är baserat i Lund och arbetar på distans med kunder i hela Sverige.',
     rows: [
       { icon: 'mail', label: 'E-post', value: EMAIL, href: `mailto:${EMAIL}` },
       { icon: 'pin', label: 'Plats', value: 'Lund, Sverige.' },
