@@ -525,7 +525,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
   },
   "codesys-programmering": {
     "title": "CODESYS-programmering och felsökning av PLC",
-    "description": "Jag arbetar med PLC-programmering i CODESYS, Structured Text och CAN/J1939 för industrimaskiner, på distans från Lund i hela Sverige. Boka rådgivning.",
+    "description": "Jag arbetar med PLC-programmering i CODESYS, Structured Text och CAN/J1939 för industrimaskiner, på distans i hela Sverige. Boka rådgivning.",
     "lead": "Jag hjälper maskinbyggare och tillverkningsföretag med programmering, felsökning och förbättring av befintliga styrsystem. CODESYS, Structured Text och CAN-baserad kommunikation är tekniker jag arbetar med.",
     "deliverables": [
       "Utveckla och ändra PLC-program i befintliga automationsprojekt.",
@@ -710,7 +710,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       {
         "title": "Närhet på distans för snabbare felsökning.",
         "body": [
-          "Hos ett industriföretag med geografiskt spridda anläggningar behövde en tekniker tidigare resa till anläggningen för att felsöka på plats. Jag satte upp en säker fjärranslutning som gav teknikerna tillgång till utrustningen direkt från kontoret. En felsökning som tidigare krävde en hel resdag kunde genomföras på cirka 15 minuter. Resultatet gäller det kundfallet, inte en generell tidsbesparing."
+          "Hos ett industriföretag med geografiskt spridda anläggningar behövde en tekniker tidigare resa till anläggningen för att felsöka på plats. Jag satte upp en säker fjärranslutning som gav teknikerna tillgång till utrustningen direkt från kontoret. En felsökning som tidigare krävde en hel resdag kunde genomföras på cirka 15 minuter. Resultatet gäller det aktuella kundfallet, inte en generell tidsbesparing."
         ]
       },
       {
@@ -758,7 +758,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       }
     ],
     "question": "Går det alltid att virtualisera en industridator?",
-    "answer": "Nej. Tidkritiska funktioner, specialkort, licenser, drivrutiner och externa gränssnitt kan begränsa möjligheten. Därför behöver varje system undersökas och provas.",
+    "answer": "Nej. Tidskritiska funktioner, specialkort, licenser, drivrutiner och externa gränssnitt kan begränsa möjligheten. Därför behöver varje system undersökas och provas.",
     "cases": [
       "virtualisering-visionsystem",
       "optimering-styrsystem"

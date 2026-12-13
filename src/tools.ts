@@ -53,7 +53,7 @@ export const webApps: Tool[] = [
     body:
       'Hittar frysningar i en skärminspelning — de sekunder då bilden står helt ' +
       'still. Ladda in en MP4, markera kameraytan och få en tidslinje och en ' +
-      'lista över varje frys.',
+      'lista över varje frysning.',
     shots: ['/verktyg/shots/freeze-detector/1.gif'],
   },
   {
@@ -166,7 +166,7 @@ export const programs: Tool[] = [
     publicUrl: 'https://github.com/carlbomsdata/Glass-Kiosk-Desktop',
     href: `${DL}/glass-kiosk/GlassKiosk.zip`,
     body:
-      'Kiosk-webbläsare för Windows. Låser en dator till en enda webbsida, med ' +
+      'Kioskwebbläsare för Windows. Låser en dator till en enda webbsida, med ' +
       'autostart, dold verktygsrad och lösenordsskydd.',
     code: 'https://github.com/carlbomsdata/Glass-Kiosk-Desktop',
     shots: ['/verktyg/shots/glass-kiosk/1.gif'],
