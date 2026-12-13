@@ -73,6 +73,12 @@ for (const loc of urls) {
   }
   if (u.pathname.startsWith('/tjanster/')) {
     assert.equal((html.match(/<h2>Så går ett uppdrag till\.<\/h2>/g) || []).length, 1, 'Missing engagement section: ' + loc);
+    const headings = [...html.matchAll(/<h2>(.*?)<\/h2>/g)].map(match => match[1]);
+    assert.equal(new Set(headings).size, headings.length, 'Duplicate H2 on a service page: ' + loc);
+    assert.ok(!/<h[3-6]\b/.test(html), 'Service sections use H2 only: ' + loc);
+    const sections = [...html.matchAll(/<section class="detail-section">\s*<h2>[^<]*<\/h2>([\s\S]*?)<\/section>/g)];
+    assert.ok(sections.length >= 5, 'Missing service sections: ' + loc);
+    for (const section of sections) assert.ok(/<(p|ul)\b/.test(section[1]), 'Empty service section: ' + loc);
     const tools = html.match(/<h2>Egna verktyg<\/h2>([\s\S]*?)<\/section>/)?.[1] ?? '';
     for (const match of tools.matchAll(/href="([^"]+)"/g)) assert.ok(match[1].startsWith('https://'), 'Tool link is not https: ' + match[1] + ' ' + loc);
   }
