@@ -654,7 +654,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
 export const caseDetails: Record<string, CaseDetail> = {
   "overvakning-industrifordon": {
     "title": "Webbaserad övervakning och loggning av tunga industrifordon",
-    "description": "Kundcase: övervakning av industrifordon med J1939 CAN, CODESYS, Node-RED, webb-HMI och Grafana. Problem kunde planeras innan de stoppade produktionen.",
+    "description": "Kundcase: övervakning av industrifordon med J1939 CAN, CODESYS, Node-RED, webb-HMI och Grafana. Åtgärder kunde planeras innan problemen ledde till produktionsstopp.",
     "context": "Projektet visar hur data från mobila industrimaskiner kan göras tillgänglig i ett webbaserat gränssnitt utan att tekniker behöver vara vid fordonet. Historik är särskilt värdefull när ett intermittent problem inte går att återskapa på begäran.",
     "services": [
       "codesys-programmering",
