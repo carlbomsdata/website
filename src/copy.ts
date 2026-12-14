@@ -494,7 +494,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       {
         "title": "Integrationen byggs mot systemens databaser.",
         "body": [
-          "Arbetet utgår från era data och inte från ett visst MES- eller ERP-system. Utöver Microsoft SQL Server arbetar jag med PostgreSQL, SQLite och InfluxDB.",
+          "Arbetet utgår från er data och inte från ett visst MES- eller ERP-system. Utöver Microsoft SQL Server arbetar jag med PostgreSQL, SQLite och InfluxDB.",
           "Ett exempel är ett tillverkningsföretag med lagerverksamhet, där jag ersatte tre separata system för etikettutskrift med ett integrerat system som automatiskt hämtade rätt information för varje produkt. Det gav bättre spårbarhet och färre felmärkningar."
         ]
       },
@@ -525,7 +525,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
   },
   "codesys-programmering": {
     "title": "CODESYS-programmering och felsökning av PLC",
-    "description": "Jag arbetar med PLC-programmering i CODESYS, Structured Text och CAN/J1939 för industrimaskiner, på distans från Lund i hela Sverige. Boka rådgivning.",
+    "description": "Jag arbetar med PLC-programmering i CODESYS, Structured Text och CAN/J1939 för industrimaskiner, på distans i hela Sverige. Boka rådgivning.",
     "lead": "Jag hjälper maskinbyggare och tillverkningsföretag med programmering, felsökning och förbättring av befintliga styrsystem. CODESYS, Structured Text och CAN-baserad kommunikation är tekniker jag arbetar med.",
     "deliverables": [
       "Utveckla och ändra PLC-program i befintliga automationsprojekt.",
@@ -554,7 +554,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         ]
       }
     ],
-    "question": "Kan ni arbeta vidare med ett befintligt PLC-program?",
+    "question": "Kan du arbeta vidare med ett befintligt PLC-program?",
     "answer": "Ja, när projektfiler, rätt utvecklingsmiljö och åtkomst finns tillgängliga. Systemversion, hårdvara och säkerhetskrav behöver verifieras i varje uppdrag.",
     "cases": [
       "overvakning-industrifordon"
@@ -710,7 +710,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       {
         "title": "Närhet på distans för snabbare felsökning.",
         "body": [
-          "Hos ett industriföretag med geografiskt spridda anläggningar behövde en tekniker tidigare resa till anläggningen för att felsöka på plats. Jag satte upp en säker fjärranslutning som gav teknikerna tillgång till utrustningen direkt från kontoret. En felsökning som tidigare krävde en hel resdag kunde genomföras på cirka 15 minuter. Resultatet gäller det kundfallet, inte en generell tidsbesparing."
+          "Hos ett industriföretag med geografiskt spridda anläggningar behövde en tekniker tidigare resa till anläggningen för att felsöka på plats. Jag satte upp en säker fjärranslutning som gav teknikerna tillgång till utrustningen direkt från kontoret. En felsökning som tidigare krävde en hel resdag kunde genomföras på cirka 15 minuter. Resultatet gäller det aktuella kundfallet, inte en generell tidsbesparing."
         ]
       },
       {
@@ -758,7 +758,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       }
     ],
     "question": "Går det alltid att virtualisera en industridator?",
-    "answer": "Nej. Tidkritiska funktioner, specialkort, licenser, drivrutiner och externa gränssnitt kan begränsa möjligheten. Därför behöver varje system undersökas och provas.",
+    "answer": "Nej. Tidskritiska funktioner, specialkort, licenser, drivrutiner och externa gränssnitt kan begränsa möjligheten. Därför behöver varje system undersökas och provas.",
     "cases": [
       "virtualisering-visionsystem",
       "optimering-styrsystem"
@@ -789,7 +789,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         "title": "Så kopplas utskriften till era system.",
         "body": [
           "Ert system beställer en utskrift genom att ange mall, skrivare, antal kopior och etikettens data i JSON-format. Beställningen skickas antingen direkt till Rowmantic Prints utskriftstjänst över HTTP eller som en rad i en SQL-tabell som tjänsten läser.",
-          "Med HTTP behövs varken SQL Server, ODBC-drivrutin eller databasinloggning. Tabellen passar när ni redan har en databas som vet när en etikett ska skrivas ut, och era data stannar hos er."
+          "Med HTTP behövs varken SQL Server, ODBC-drivrutin eller databasinloggning. Tabellen passar när ni redan har en databas som vet när en etikett ska skrivas ut, och er data stannar hos er."
         ]
       },
       {
